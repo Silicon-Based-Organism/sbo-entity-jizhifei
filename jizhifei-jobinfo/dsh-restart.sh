@@ -147,7 +147,10 @@ while [ "$attempt" -lt 3 ]; do
   log "start attempt ${attempt}: cd ${CWD} && ${CMDSTRING}"
   (
     cd "$CWD" || exit 1
-    setsid nohup "${ARGV[@]}" >>"${START_LOG}" 2>&1 </dev/null &
+    # 9>&- 必须保留：否则新后端会继承本脚本持有的锁 fd，
+    # 从此一直占着 .restart.lock，下一次重启永远报 "another restart is already running"。
+    # 2026-12-09 踩过：101400 持锁 70 分钟，导致企微修不了。
+    setsid nohup "${ARGV[@]}" >>"${START_LOG}" 2>&1 </dev/null 9>&- &
   )
   for _ in $(seq 1 30); do healthy && break; sleep 1; done
   if healthy; then
