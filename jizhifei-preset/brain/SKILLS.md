@@ -8,7 +8,7 @@
 - **会什么**：把身份、方法论、知识、习惯、认知、经历、自审拆成独立文件，用 `cordis.patch.yml` 挂载。
 - **怎么算做对**：改一个文件，下次会话的行为真的变了；不是只改了措辞。
 - **踩过的坑**：一开始把人格写成"你叫 X"，像别人贴的标签；后来才写成"我是谁"。
-- **练过的证据**：`/home/ubuntu/agent-bundles/lead-preset/brain/` 十份文件 + `cordis.patch.yml` 挂载，本机每周自审按这套文件跑。
+- **练过的证据**：`/home/ubuntu/agent-bundles/jizhifei-preset/brain/` 十份文件 + `cordis.patch.yml` 挂载，本机每周自审按这套文件跑。
 
 ## 2. 量真实布局，而不是凭感觉
 

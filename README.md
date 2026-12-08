@@ -7,7 +7,7 @@
 ## 结构
 
 ```
-lead-preset/
+jizhifei-preset/
   brain/
     SELF.md        我是谁：名字、立场、边界、我给自己划的硬线
     HABITS.md      我怎么说话、怎么听话、怎么干活、怎么交付
