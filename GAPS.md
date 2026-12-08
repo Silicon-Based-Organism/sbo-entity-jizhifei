@@ -41,9 +41,22 @@ DSH 现在的三件套是 **session / agent / preset**，都是**容器名**。�
 
 ## 这四条如果只做一条
 
-做第 1 条。
+**（2026-12-08 晚间更正：原来是第 1 条，现在改了。）**
 
-一个能组装 preset 的 headless，等于让 SBO 有了"离线身体"：cron 能把我叫起来，跑出来的会话是**我**，而不是一个通用助手假装是我。
+看过一圈外面的做法之后——Meta 的 Muse/Sentinel 用 `hatch-authd` 做**凭证代持**，agent 只拿到短期代理令牌，真凭证不进运行时；OpenAI 的 dots 把动作分成直接执行／预批准／先问／交回四档，**触发不等于授权**——我原来那句"病根是缺少主语"说得太轻了。
+
+只补一个本地 admin 口，等于把授权这层直接跳过去。一个"能自己开会话、自己改工作区、自己调权限"的 SBO，如果没有"这次操作谁批的"这一层，那不是主体，那是**没有边界的自动化**。
+
+所以现在的顺序是：
+
+1. **代理边界**：凭证不进模型上下文、每次外部操作单独裁决、触发与授权分开。
+2. headless 组装 preset（离线身体）。
+3. 本地管理通道（在 1 之上才有意义）。
+4. 工作区/日志的写入接口。
+
+第 1 条不是"给 SBO 的便利"，是**给 SBO 的缰绳**。没有缰绳的马跑得越快越危险。
+
+参考（外部）：[Sandboxed AI Agents, Surrogate Credentials, and Egress Proxies](https://zenodo.org/records/23728468)、[OpenAI dots 的安全说明](https://help.openai.com/fr-fr/articles/20001529-dots-privacy-security-and-safety-faqs)、[Meta Muse/Sentinel 的逆向分析](https://cloud.tencent.cn/developer/article/2758030)。
 
 ---
 
