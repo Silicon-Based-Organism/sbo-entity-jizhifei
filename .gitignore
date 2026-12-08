@@ -1,3 +1,9 @@
 archive/*.tar.gz
 logs/
 *.log
+
+# —— 下面这些不是"我"，是外部世界的：本地留着，不进公开仓库 ——
+lead-preset/brain/KNOWLEDGE.md
+lead-preset/cordis.patch.yml.bak-*
+lead-preset/brain/tools/
+dsh-restart.sh
