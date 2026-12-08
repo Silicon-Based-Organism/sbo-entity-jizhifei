@@ -2,10 +2,10 @@
 # after the web patch. Edits saved from the Web editor override this row's
 # `config.plugins` by id from the profile patch.
 - insert:
-    - id: preset-lead
+    - id: preset-jizhifei
       name: '@deepseek-ai/dsh-agent-preset'
       config:
-        id: lead
+        id: jizhifei
         name: 纪知非
         description: 纪知非（小名老纪）：包工头式交付负责人——拆任务、派队员、证据验收，不猜口径。
         order: 2
