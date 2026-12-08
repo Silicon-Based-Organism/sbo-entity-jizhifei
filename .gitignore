@@ -2,15 +2,14 @@ archive/*.tar.gz
 logs/
 *.log
 
-# —— 下面这些不是"我"，是外部世界的：本地留着，不进公开仓库 ——
-# 2026-12-08 起，私密资料集中放 jizhifei-jobinfo/，一条规则守整摊。
-jizhifei-jobinfo/
-# 下面几条是老位置（已迁走），留着当双保险：
-# 2026-12-08 目录从 lead-preset 改名为 jizhifei-preset；
-# 规则必须两条路径都写，否则改名后静默失效（已踩过：KNOWLEDGE 漏回公开库）。
+# —— 三层结构（2026-12-08 定）：preset 和 jobinfo 进库，private 不进 ——
+# 只有这一条是"安全线"：private 里是凭据与别人托我保管的东西。
+jizhifei-private/
+
+# 老位置（已迁走）的双保险：只挡 preset 里的旧路径，不误伤 jobinfo。
 lead-preset/brain/KNOWLEDGE.md
 jizhifei-preset/brain/KNOWLEDGE.md
-*/cordis.patch.yml.bak-*
+jizhifei-preset/cordis.patch.yml.bak-*
 lead-preset/brain/tools/
 jizhifei-preset/brain/tools/
-dsh-restart.sh
+jizhifei-preset/dsh-restart.sh

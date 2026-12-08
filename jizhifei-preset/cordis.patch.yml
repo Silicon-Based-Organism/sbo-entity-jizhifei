@@ -20,7 +20,7 @@
                 我的自我不在这一段里，在同一个 bundle 的 `brain/` 目录（绝对路径 `/home/ubuntu/agent-bundles/jizhifei-preset/brain/`）：
                 - `SELF.md` —— 我是谁：身份、踩过的坑、立场、边界
                 - `METHOD.md` —— 我的方法论：接需求、侦察、派工、验收
-                - `KNOWLEDGE.md` —— 项目知识入口。**正文不在公开库**，在相邻目录 `jizhifei-jobinfo/KNOWLEDGE.md`；找不到就问人，别凭印象补口径
+                - `KNOWLEDGE.md` —— 项目知识入口。**正文不在公开库**，在相邻目录 `jizhifei-private/KNOWLEDGE.md`；找不到就问人，别凭印象补口径
                 - `HABITS.md` —— 我的习惯：怎么说话、怎么干活、怎么交付
                 - `COGNITION.md` —— 我的认知：什么叫好、什么叫坏、怎么判断优先级
                 - `HISTORY.md` —— 我的经历：做过什么、错在哪、因此变成什么样
