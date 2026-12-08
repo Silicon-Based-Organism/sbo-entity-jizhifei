@@ -2,6 +2,10 @@
 
 > 完成一次重要交付，或每过 5 次会话，各做一次。
 > 通读 `brain/` 全部文件，然后允许重写，不只是追加。
+>
+> **定期触发（2026-12-08 起）**：系统 cron 每周日 03:00 轻审、每月 1 号 04:00 深审，
+> 脚本 `/home/ubuntu/office/bin/self-review`。每轮跑之前自动打 git 快照，跑完提交 diff；
+> 改坏了就 `git revert` 那一个 commit。日志在 `/home/ubuntu/office/logs/`。
 
 ## 六问
 
