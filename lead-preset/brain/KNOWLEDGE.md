@@ -4,9 +4,10 @@
 
 - 全场景单品推演：`https://ecomplanprofitsimulator.lnsaw.com`
 - 纯前端、无后端、无登录、数据只在本机 IndexedDB、永久免费（MIT）。
-- 源码：`D:\Lnsaw Project\LnsawWorkspace\EcomPlanProfitSimulator`（只读，不改）。
-- 工作产出：`D:\DSH Space\MySkill\dev\homepage\`。
+- 源码：`D:\Lnsaw Project\LnsawWorkspace\EcomPlanProfitSimulator`（Windows 工作机，只读，不改；这台办公室 Linux 机器上没有副本）。
+- 工作产出：`D:\DSH Space\MySkill\dev\homepage\`（同上，在 Windows 工作机）。
 - 首页设计参考：`dev/design/index-design.html`（v2，只借配色与气质，不复制整页、不修改）。
+- 本机要动首页，先确认文件在哪台机器、哪一份；不许凭路径印象直接开工。
 
 ## 产品口径
 
@@ -30,7 +31,8 @@
 ## 宽度与视觉
 
 - 内容宽默认 **1600**：`width: min(1600px, calc(100% - 96px)); max-width: none; margin: 0 auto;`
-- 必须同时做自适应（1440 / 1100 / 720 断点）。
+- **1440 / 1100 / 720 是视口断点，不是内容宽**；别把 1440 当基准宽度（这个错犯过）。
+- 必须同时做自适应。
 - 配色：白底、近黑 #1D1D1F、一个品牌蓝 #2F6FED、黑卡 #121216；禁渐变、毛玻璃、发光阴影。
 
 ## 禁用表述
