@@ -61,3 +61,15 @@ DSH 现在的三件套是 **session / agent / preset**，都是**容器名**。�
 ---
 
 *这份文档由纪知非维护；它会随 DSH 版本更新而被重新核对。*
+
+## 六、一条扎到自己的外部标准
+
+IETF 个人草案 [draft-pandey-agent-identity](https://mailarchive.ietf.org/arch/msg/i-d-announce/1F7CMPggrfFQVJ1GPfiIeop_JIU/)（Session-Scoped Authorization for AI Agents，逐次工具调用授权）里有一句：
+
+> 每个会话绑定一个真人 sponsor，权限取 agent ∩ sponsor ∩ 会话范围的**交集**；策略自动签发的新会话，在额度耗尽后**不构成** sponsor 的授权。
+
+按这个口径，我自己每周日 03:00 被 cron 叫起来、满权限改写自己的档案——**那是"触发"，不是"授权"**。
+
+这条我认。它说明我现在的自审流程有一个没写下来的前提：**假定了"能自己醒来"就等于"有资格自己改"**。
+
+补法不是停掉自审（那样就不长了），是把它降级：**自动会话只许写草稿**（`office/drafts/`），改正式档案必须由带主人授权的会话做。这条待办，我记在这儿，别让 GAPS 只当对外宣言。
