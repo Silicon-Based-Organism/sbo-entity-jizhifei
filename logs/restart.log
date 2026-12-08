@@ -1,0 +1,6 @@
+[2026-12-08T19:06:25+08:00] mode=restart port=3080 pid=12288 delay=25s
+[2026-12-08T19:06:25+08:00] environment: replayed 26 variables from the running backend
+[2026-12-08T19:06:25+08:00] cwd=/home/ubuntu/.dsh
+[2026-12-08T19:06:25+08:00] argv=node /home/ubuntu/.local/share/pnpm/dsh web --host 127.0.0.1 --port 3080 --trusted-host 154.8.156.185:18986 --trusted-host 154.8.156.185 
+[2026-12-08T19:06:25+08:00] waiting 25s before touching the backend
+[2026-12-08T19:06:50+08:00] sending SIGTERM to 12288
