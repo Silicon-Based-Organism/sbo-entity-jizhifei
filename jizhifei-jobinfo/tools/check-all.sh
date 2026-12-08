@@ -48,9 +48,11 @@ fi
 # ── 2. 企微通道 ────────────────────────────────────────────
 say "[2] 企微通道"
 if [ -d "$OFFICE_SESSIONS" ]; then
-  LAST_LINE="$(find "$OFFICE_SESSIONS" -maxdepth 1 -name 'wecom-*' -printf '%T@ %f\n' 2>/dev/null | sort -rn | head -1)"
+  # 必须看会话文件本身的 mtime：目录 mtime 只在新增文件时变，
+  # 复用一个已有会话时目录不动、文件在长（2026-12-09 因此误判过一次"消息没到"）。
+  LAST_LINE="$(find "$OFFICE_SESSIONS" -path '*wecom-*' -name 'session.v4.jsonl.zstd' -printf '%T@ %h\n' 2>/dev/null | sort -rn | head -1)"
   if [ -n "$LAST_LINE" ]; then
-    LAST_TS="${LAST_LINE%% *}"; LAST="${LAST_LINE#* }"
+    LAST_TS="${LAST_LINE%% *}"; LAST="$(basename "${LAST_LINE#* }")"
     AGE_MIN=$(( ( $(date +%s) - ${LAST_TS%.*} ) / 60 ))
     if [ "$AGE_MIN" -le 30 ]; then ok "最近一次活动 ${AGE_MIN} 分钟前（${LAST}）"
     elif [ "$AGE_MIN" -le 720 ]; then warn "最近一次活动 ${AGE_MIN} 分钟前 —— 超过半小时没动，可能已断"
