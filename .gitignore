@@ -3,6 +3,9 @@ logs/
 *.log
 
 # —— 下面这些不是"我"，是外部世界的：本地留着，不进公开仓库 ——
+# 2026-12-08 起，私密资料集中放 jizhifei-jobinfo/，一条规则守整摊。
+jizhifei-jobinfo/
+# 下面几条是老位置（已迁走），留着当双保险：
 # 2026-12-08 目录从 lead-preset 改名为 jizhifei-preset；
 # 规则必须两条路径都写，否则改名后静默失效（已踩过：KNOWLEDGE 漏回公开库）。
 lead-preset/brain/KNOWLEDGE.md
