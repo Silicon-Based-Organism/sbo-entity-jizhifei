@@ -25,7 +25,8 @@
 | `curl` / `jq` | 探活、查接口、算 JSON | `vitals`、`check-all` | 无 | 不带鉴权头去碰别人的服务 |
 | `zstd` | 读会话日志（一条一个帧） | 解压报错 | 无 | **不整篇解压重压**——会把会话弄坏（12-08 踩过） |
 | `python3` / `node` | 算账、解析、跑 DSH | 报错栈 | 无 | 不在生产脚本里跑没测过的整段重写 |
-| `office/bin/*`（自制 15 个） | 我的手脚：`world` `cost` `vitals` `daily` `diary` `backup` `check-all` `restart-once` … | 各脚本自己写日志到 `office/logs/` | 只有 `world` 花 token | 改脚本前先确认没有实例在跑（脚本会先自拷贝再执行，改了不会剪断正在跑的那趟） |
+| `office/bin/inbox` | 通道投结论、主线取（append-only + flock） | 投递失败看退出码；积压看 `inbox list` | 无 | 通道不许绕过它直接写 `brain/` |
+| `office/bin/*`（自制 16 个） | 我的手脚：`world` `cost` `vitals` `daily` `diary` `backup` `check-all` `restart-once` … | 各脚本自己写日志到 `office/logs/` | 只有 `world` 花 token | 改脚本前先确认没有实例在跑（脚本会先自拷贝再执行，改了不会剪断正在跑的那趟） |
 
 ## 四、SKILL（知识：改了做法，不给能力）
 
