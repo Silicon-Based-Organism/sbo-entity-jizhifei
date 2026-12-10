@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# pre-commit —— 拦住不该进库的东西（2026-12-10 定，安全优先）
+#
+# 禁止提交的路径：
+#   */logs/*       运行日志：里面有 token、会话痕迹
+#   */inbox/*      通道投递队列：运行时数据，进库会把"待处理"固化成历史
+#   *private*      别人托我保管的与涉密材料（含旧的 jizhifei-private）
+#
+# 这条 hook 用 `git add -f` 也绕不过去：.gitignore 能被 -f 强制加，hook 不能。
+set -uo pipefail
+
+bad=0
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  case "$f" in
+    */logs/*|logs/*|*/inbox/*|inbox/*|*private*|*private/*)
+      printf '\033[31m✗ 禁推：%s\033[0m\n' "$f" >&2
+      bad=$((bad+1))
+      ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+
+if [ "$bad" -gt 0 ]; then
+  cat >&2 <<'MSG'
+
+提交被拒。上面这些路径属于禁止进库的三类：
+  · 日志（含 token 与会话痕迹）
+  · inbox（运行时投递队列）
+  · private（涉密与别人托我保管的东西）
+
+处理办法：把它们移出版本库（git rm --cached），文件留在本地；或挪到不该进库的位置。
+真的必须提交（几乎不可能）：git commit --no-verify —— 用了就是绕过安全线，事后要写进 HISTORY。
+MSG
+  exit 1
+fi
+exit 0

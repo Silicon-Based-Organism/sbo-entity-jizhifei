@@ -13,3 +13,9 @@ jizhifei-preset/cordis.patch.yml.bak-*
 lead-preset/brain/tools/
 jizhifei-preset/brain/tools/
 jizhifei-preset/dsh-restart.sh
+
+# —— 禁推目录（2026-12-10 定）：日志含 token，private 是安全线，inbox 是运行时数据 ——
+**/logs/
+**/inbox/
+jizhifei-private/
+jizhifei-jobinfo/office/private/
