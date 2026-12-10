@@ -1,0 +1,15 @@
+import json, os, sys, time
+store, sess, arch = sys.argv[1], sys.argv[2], int(sys.argv[3])
+d = json.load(open(store)); keep = []; back = 0
+for sid in d['global']['archivedSessionIds']:
+    hit = None
+    for root, dirs, files in os.walk(sess):
+        if os.path.basename(root) == sid and 'session.v4.jsonl.zstd' in files:
+            hit = os.path.join(root, 'session.v4.jsonl.zstd'); break
+    if hit and (time.time() - os.path.getmtime(hit)) / 86400 < arch:
+        back += 1; continue
+    keep.append(sid)
+d['global']['archivedSessionIds'] = keep
+with open(store, 'w') as f:
+    json.dump(d, f, ensure_ascii=False, indent=2); f.write('\n')
+print(back)

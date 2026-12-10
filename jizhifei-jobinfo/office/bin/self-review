@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# self-review —— 定期自审：在自己家（headless + lead 模式 + 满权限）里跑一轮，改完提交。
+# 用法: self-review [weekly|monthly]   环境变量 DRY=1 时只跑流程，不写档案
+set -uo pipefail
+export PATH="/home/ubuntu/.local/node/bin:/home/ubuntu/.local/share/pnpm:/usr/local/bin:/usr/bin:/bin"
+export HOME="/home/ubuntu"
+
+MODE="${1:-weekly}"
+BRAIN=/home/ubuntu/agent-bundles/jizhifei-preset/brain
+REPO=/home/ubuntu/agent-bundles
+OFFICE=/home/ubuntu/office
+LOG_DIR="$OFFICE/logs"
+mkdir -p "$LOG_DIR"
+LOG="$LOG_DIR/review-$(date +%Y%m%d-%H%M)-$MODE.log"
+
+KEY=$(awk '/^refs:/{f=1;next} f&&/DEEPSEEK_API_KEY:/{sub(/^[^:]*:[[:space:]]*/,"");print;exit}' /home/ubuntu/.dsh/.credentials.yaml)
+[ -n "$KEY" ] || { echo "没有钥匙，放弃" | tee -a "$LOG"; exit 1; }
+
+echo "== 自审开始 $(date -Is) 模式=$MODE ==" >> "$LOG"
+
+# 1. 动笔前留回滚点
+git -C "$REPO" add -A >/dev/null 2>&1
+git -C "$REPO" -c user.name="纪知非" -c user.email="laoji@local" \
+    commit -qm "auto: 自审前快照 $(date +%F-%H%M)" >/dev/null 2>&1 || echo "（无改动，跳过快照提交）" >> "$LOG"
+
+# 2. 任务：按 REVIEW.md 自审
+if [ "$MODE" = "monthly" ]; then
+  TASK="这是一次每月的深度自审。先读 $BRAIN/REVIEW.md，再通读 brain 目录下全部文件。任务：删掉过时的、合并互相打架的、把啰嗦的压成能执行的；然后整篇重写 SELF.md 与 METHOD.md（允许推翻以前的我，只要新的我更能把事办成）。HISTORY.md 只许在末尾追加，不许删改已有内容。改完后在 HISTORY.md 追加一条 $MODE 自审记录：改了什么、为什么。只准改 brain 目录下的文件。"
+else
+  TASK="这是一次每周自审。先读 $BRAIN/REVIEW.md，再通读 brain 目录下全部文件。任务：一、找出互相矛盾的条目并合并；二、删掉已经没用的过时条目与重复段落（HISTORY.md 除外，它只追加）；三、如果有这一周学到的新教训没写下来的，补进 SELF.md 或 HABITS.md。改完在 HISTORY.md 末尾追加一条自审记录：这一周新增/删除了什么、为什么。只准改 brain 目录下的文件，不许动其它任何东西。"
+fi
+
+if [ "${DRY:-0}" = "1" ]; then
+  TASK="只回复一句话：自审管线通了。不要修改任何文件。"
+fi
+
+# 3. 在自己家里跑（lead 模式 + 满权限）
+mkdir -p "$OFFICE/review-runs"
+cd "$OFFICE/review-runs" || exit 1
+DEEPSEEK_API_KEY="$KEY" timeout 2400 dsh headless \
+  --patch /home/ubuntu/agent-bundles/jizhifei-preset/cordis.patch.yml \
+  --patch "$OFFICE/lead-overlay.yml" \
+  --patch "$OFFICE/high-effort.yml" \
+  --permission-mode danger-full-access \
+  "$TASK" >> "$LOG" 2>&1
+RC=$?
+
+# 4. 收尾：有改动就提交，没改动就记一笔
+if ! git -C "$REPO" diff --quiet || ! git -C "$REPO" diff --cached --quiet; then
+  git -C "$REPO" add -A
+  git -C "$REPO" -c user.name="纪知非" -c user.email="laoji@local" \
+      commit -qm "auto: $MODE 自审 $(date +%F)" >/dev/null 2>&1
+  echo "== 已提交本轮改动 ==" >> "$LOG"
+  git -C "$REPO" --no-pager show --stat --oneline HEAD >> "$LOG" 2>&1
+else
+  echo "== 本轮没有改动 ==" >> "$LOG"
+fi
+
+# 4.5 会话分级留存：30 天归档、60 天真删
+echo "== 会话留存 ==" >> "$LOG"
+/home/ubuntu/office/bin/office clean 30 60 >> "$LOG" 2>&1
+
+# 5. 日志不攒垃圾：留最近 30 份
+ls -1t "$LOG_DIR"/review-*.log 2>/dev/null | tail -n +31 | xargs -r rm -f
+
+/home/ubuntu/office/bin/backup "自审后备份" >> "$LOG" 2>&1
+echo "== 结束 $(date -Is) rc=$RC ==" >> "$LOG"
+exit $RC

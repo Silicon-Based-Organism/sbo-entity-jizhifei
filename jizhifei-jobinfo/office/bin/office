@@ -1,0 +1,286 @@
+#!/usr/bin/env bash
+# office —— 纪知非的办公室管理工具
+# 用法:
+#   office new <目录> <标题> [任务]   建工作区 + 登记 + 以"纪知非"模式开一个满权限会话
+#   office preset <session-id>        把会话的模式补记成 lead（命令行开的会话默认不记）
+#   office perms <session-id> <预设>  改会话权限预设（read-only|workspace-write|danger-full-access）
+#   office ls / show <会话> / rm <会话> / clean [天数] / rm-empty
+set -euo pipefail
+
+DSH_HOME="${DSH_HOME:-$HOME/.dsh}"
+STORE="$DSH_HOME/storages/workspace.json"
+STORE_DIR="$DSH_HOME/storages"
+OFFICE="/home/ubuntu/office"
+SESS="$DSH_HOME/sessions"
+LEAD_PATCH="/home/ubuntu/agent-bundles/jizhifei-preset/cordis.patch.yml"
+OVERLAY="/home/ubuntu/office/lead-overlay.yml"
+
+key() {
+  awk '/^refs:/{f=1;next} f&&/DEEPSEEK_API_KEY:/{sub(/^[^:]*:[[:space:]]*/,"");print;exit}' \
+    "$DSH_HOME/.credentials.yaml"
+}
+
+# 往会话日志末尾追加一条事件（每条记录是一个独立的 zstd 帧）
+append_event() { # $1=session dir  $2=json(不含 seq/time)
+  local dir="$1" json="$2"
+  local log="$dir/session.v4.jsonl.zstd"
+  local maxseq seq body
+  maxseq=$(zstd -dc "$log" | grep -oE '"seq":[0-9]+' | grep -oE '[0-9]+' | sort -n | tail -1)
+  seq=$(( ${maxseq:-0} + 1 ))
+  body=$(python3 -c 'import json,sys;d=json.loads(sys.argv[1]);d["seq"]=int(sys.argv[2]);d["time"]=int(sys.argv[3]);print(json.dumps(d,ensure_ascii=False,separators=(",",":")))' "$json" "$seq" "$(date +%s%3N)")
+  printf '%s\n' "$body" > /tmp/.office-frame.jsonl
+  zstd -q -19 -f /tmp/.office-frame.jsonl -o /tmp/.office-frame.zst
+  cat /tmp/.office-frame.zst >> "$log"
+  rm -f /tmp/.office-frame.jsonl /tmp/.office-frame.zst
+  echo "  + seq $seq  $body"
+}
+
+session_dir() { # $1=session-id -> 会话目录
+  find "$SESS" -maxdepth 2 -type d -name "$1" | head -1
+}
+
+# 在某个 cwd 下、最近 N 分钟内新建的会话目录（读日志头里的 cwd 判断，不猜目录名编码）
+newest_session_dir() { # $1=cwd  $2=分钟数(默认3)
+  local cwd="$1" mins="${2:-3}"
+  find "$SESS" -name 'session.v4.jsonl.zstd' -mmin "-$mins" 2>/dev/null | while read -r f; do
+    head -1 <(zstd -dc "$f" 2>/dev/null) | python3 -c '
+import json,sys
+try: h=json.loads(sys.stdin.readline())
+except Exception: raise SystemExit
+if h.get("cwd")==sys.argv[1]: print(sys.argv[2]+"\t"+h.get("id",""))
+' "$cwd" "$(dirname "$f")"
+  done | sort | tail -1 | cut -f2
+}
+
+cmd_new() {
+  local dir title task
+  dir="$(realpath -m "$1")"; title="$2"
+  task="${3:-列出这个目录，一句话说明这是谁的工作区。不要修改文件。}"
+  mkdir -p "$dir"
+  echo "[1/3] 工作区: $dir"
+  cp -a "$STORE" "$STORE.bak-$(date +%Y%m%d-%H%M%S)"
+  python3 - "$STORE" "$dir" "$title" <<'PY'
+import json,sys,uuid,datetime
+store,path,title=sys.argv[1],sys.argv[2],sys.argv[3]
+d=json.load(open(store))
+for w in d['tables']['workspaces'].values():
+    if w['path']==path:
+        print('  工作区已登记，跳过'); raise SystemExit
+now=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
+wid=str(uuid.uuid4())
+d['tables']['workspaces'][wid]={'path':path,'title':title,'sessionIds':[],'createdAt':now,'updatedAt':now}
+d['global']['workspaceIds'].append(wid)
+with open(store,'w') as f:
+    json.dump(d,f,ensure_ascii=False,indent=2); f.write('\n')
+print('  登记完成: %s (%s)'%(title,wid))
+PY
+  echo "[2/3] 开会话（模式 lead / 权限 danger-full-access）"
+  if ! ( cd "$dir" && DEEPSEEK_API_KEY="$(key)" dsh headless \
+        --patch "$LEAD_PATCH" --patch "$OVERLAY" \
+        --permission-mode danger-full-access "$task" ) > /tmp/.office-run.log 2>&1; then
+    echo "  失败，日志:"; tail -5 /tmp/.office-run.log; return 1
+  fi
+  local sd sid
+  sd=$(newest_session_dir "$dir" 3)
+  sid=$(basename "${sd:-none}")
+  [ -n "$sd" ] || { echo " 找不到新会话"; return 1; }
+  echo "[3/3] 补记模式 = lead、并挂到工作区下"
+  append_event "$sd" '{"type":"agent-preset/selected","data":{"agentPreset":"jizhifei"}}'
+  python3 - "$STORE" "$dir" "$sid" <<'PY'
+import json,sys
+store,path,sid=sys.argv[1],sys.argv[2],sys.argv[3]
+d=json.load(open(store))
+for w in d['tables']['workspaces'].values():
+    if w['path']==path and sid not in w['sessionIds']:
+        w['sessionIds'].append(sid)
+with open(store,'w') as f:
+    json.dump(d,f,ensure_ascii=False,indent=2); f.write('\n')
+PY
+  echo
+  echo "完成: $sid"
+  tail -3 /tmp/.office-run.log
+}
+
+cmd_preset() {
+  local sd; sd=$(session_dir "$1"); [ -n "$sd" ] || { echo "找不到会话 $1"; exit 1; }
+  append_event "$sd" '{"type":"agent-preset/selected","data":{"agentPreset":"jizhifei"}}'
+}
+
+cmd_perms() {
+  local sd; sd=$(session_dir "$1"); [ -n "$sd" ] || { echo "找不到会话 $1"; exit 1; }
+  local preset="$2" sandbox approval
+  case "$preset" in
+    read-only)          sandbox=read-only;          approval=ask ;;
+    workspace-write)    sandbox=workspace-write;    approval=ask ;;
+    danger-full-access) sandbox=danger-full-access; approval=never ;;
+    *) echo "未知预设: $preset"; exit 1 ;;
+  esac
+  append_event "$sd" "{\"type\":\"permission/preset\",\"data\":{\"preset\":\"$preset\"}}"
+  append_event "$sd" "{\"type\":\"sandbox/mode\",\"data\":{\"mode\":\"$sandbox\"}}"
+  append_event "$sd" "{\"type\":\"approval/policy\",\"data\":{\"policy\":\"$approval\"}}"
+}
+
+
+# 分级留存：30 天归档（藏起来），60 天真删。删前先念清单。
+cmd_clean() {
+  local arch="${1:-30}" del="${2:-60}" now n_arch=0 n_del=0 n_back=0
+  now=$(date +%s)
+  echo "分级留存：${arch} 天归档、${del} 天删除"
+  for d in "$SESS"/*/session-*/; do
+    [ -d "$d" ] || continue
+    local log="$d/session.v4.jsonl.zstd" id mt days
+    [ -f "$log" ] || continue
+    id=$(basename "$d"); mt=$(stat -c %Y "$log")
+    days=$(( (now - mt) / 86400 ))
+    if [ "$days" -ge "$del" ]; then
+      if [ "${DRY:-0}" != "1" ] && [ ! -f "$OFFICE/digests/$id.md" ]; then
+        echo "  [先蒸馏] $id  闲置 ${days} 天，原文里还有没榨的东西"
+        cmd_digest "$id" >/dev/null || { echo "  [跳过] $id 蒸馏失败，原文保留"; continue; }
+      fi
+      echo "  [删] $id  闲置 ${days} 天（最后活动 $(date -d @$mt '+%F')）"
+      n_del=$((n_del+1))
+      [ "${DRY:-0}" = "1" ] || cmd_rm "$id" >/dev/null
+    elif [ "$days" -ge "$arch" ]; then
+      echo "  [归档] $id  闲置 ${days} 天"
+      n_arch=$((n_arch+1))
+      [ "${DRY:-0}" = "1" ] || cmd_archive "$id" >/dev/null
+    fi
+  done
+  if [ "${DRY:-0}" != "1" ]; then
+    n_back=$(python3 "$OFFICE/bin/unarchive-active" "$STORE" "$SESS" "$arch")
+    echo "  [恢复] $n_back 个归档后又有动静的会话"
+  fi
+  if [ $((n_arch+n_del)) -eq 0 ]; then echo "  （没有到期的）"; fi
+  [ "${DRY:-0}" = "1" ] && echo "  试跑，什么都没动" || echo "归档 $n_arch 个，删除 $n_del 个"
+}
+
+# 蒸馏：把会话里还能用的东西抽出来，落到 digests/，之后才允许删原文
+cmd_digest() {
+  local id="$1"
+  local sd; sd=$(session_dir "$id"); [ -n "$sd" ] || { echo "找不到会话 $id"; exit 1; }
+  local out="$OFFICE/digests/$id.md"
+  mkdir -p "$OFFICE/digests"
+  [ -f "$out" ] && { echo "已有蒸馏稿: $out"; return 0; }
+  local txt
+  txt=$("$OFFICE/bin/session-text" "$sd" 14000)
+  local task="下面是一段会话正文。你的任务不是复述，是蒸馏：只提取以后还用得上的东西——
+① 我犯过的错和对方的纠正；② 立下的规矩、口径、约定；③ 被验证有效的做法。
+每条一行，最多 8 行，写成可以直接执行的句子。没有值得留的就只输出：无可蒸馏。
+不要写过程、不要复述对话、不要客套。
+
+$txt"
+  local body
+  body=$( cd "$OFFICE/review-runs" && DEEPSEEK_API_KEY="$(key)" timeout 600 dsh headless \
+      --patch "$LEAD_PATCH" --patch "$OVERLAY" --patch "$OFFICE/low-effort.yml" \
+      --permission-mode danger-full-access "$task" 2>/dev/null | tail -40 )
+  [ -n "$body" ] || { echo "蒸馏失败，原文保留"; return 1; }
+  {
+    echo "# 蒸馏自 $id"
+    echo
+    echo "- 工作区: $(dirname "$sd" | sed 's|.*/||')"
+    echo "- 蒸馏时间: $(date '+%F %H:%M')"
+    echo
+    echo "$body"
+  } > "$out"
+  echo "已写: $out"
+  head -6 "$out"
+}
+
+
+cmd_ls() {
+  echo "ID                                                       工作区                     轮数  首句"
+  for d in "$SESS"/*/session-*/; do
+    [ -d "$d" ] || continue
+    local id log cwd turns first
+    id=$(basename "$d"); log="$d/session.v4.jsonl.zstd"
+    cwd=$(zstd -dc "$log" 2>/dev/null | head -1 | python3 -c 'import json,sys;print(json.loads(sys.stdin.readline()).get("cwd","?"))' 2>/dev/null || true)
+    turns=$(zstd -dc "$log" 2>/dev/null | grep -c '"type":"turn/start"' || true)
+    first=$(zstd -dc "$log" 2>/dev/null | grep -m1 '"type":"user/message"' | \
+      python3 -c 'import json,sys
+try: t=json.loads(sys.stdin.readline()).get("data",{}).get("content",[{}])[0].get("text","")
+except Exception: t=""
+t=t.replace("\n"," ")
+print((t[:34]+"…") if len(t)>34 else t)' 2>/dev/null || true)
+    printf '%-56s %-26s %3s  %s\n' "$id" "${cwd##*/}" "$turns" "$first"
+  done
+}
+
+cmd_show() {
+  local sd; sd=$(session_dir "$1"); [ -n "$sd" ] || { echo "找不到会话 $1"; exit 1; }
+  local log="$sd/session.v4.jsonl.zstd"
+  zstd -dc "$log" | head -1 | python3 -c 'import json,sys;h=json.loads(sys.stdin.readline());print("cwd:",h.get("cwd"));print("创建:",h.get("createdAt"))'
+  echo "--- 每条用户消息 ---"
+  zstd -dc "$log" | python3 -c '
+import json,sys
+for line in sys.stdin:
+    try: d=json.loads(line)
+    except Exception: continue
+    if d.get("type")!="user/message": continue
+    blocks=d.get("data",{}).get("content",[])
+    t=" ".join(b.get("text","") for b in blocks if b.get("type")=="text")
+    if t.strip() and not t.startswith("<system-reminder>"): print(" •", t.strip()[:160].replace("\n"," "))
+'
+}
+
+# 注销一个会话：删日志 + 删投影缓存 + 从登记表里摘掉
+cmd_rm() {
+  local id="$1"
+  local sd; sd=$(session_dir "$id"); [ -n "$sd" ] || { echo "找不到会话 $id"; exit 1; }
+  echo "将删除: $sd"
+  rm -rf "$sd"
+  rm -f "$STORE_DIR/session_projcache/sessions/$id.json"
+  python3 - "$STORE" "$id" <<'PY'
+import json,sys
+store,sid=sys.argv[1],sys.argv[2]
+d=json.load(open(store))
+for w in d['tables']['workspaces'].values():
+    w['sessionIds']=[s for s in w['sessionIds'] if s!=sid]
+d['global']['archivedSessionIds']=[s for s in d['global']['archivedSessionIds'] if s!=sid]
+d['global']['pinnedSessionIds']=[s for s in d['global']['pinnedSessionIds'] if s!=sid]
+with open(store,'w') as f:
+    json.dump(d,f,ensure_ascii=False,indent=2); f.write('\n')
+print('  登记表已摘除')
+PY
+  echo "已注销 $id"
+}
+
+# 归档：不删文件，只从列表里藏起来
+cmd_archive() {
+  python3 - "$STORE" "$1" <<'PY'
+import json,sys
+store,sid=sys.argv[1],sys.argv[2]
+d=json.load(open(store))
+if sid not in d['global']['archivedSessionIds']:
+    d['global']['archivedSessionIds'].append(sid)
+with open(store,'w') as f:
+    json.dump(d,f,ensure_ascii=False,indent=2); f.write('\n')
+print('已归档',sid)
+PY
+}
+
+# 清掉 0 轮的空气会话
+cmd_rm_empty() {
+  local n=0
+  for d in "$SESS"/*/session-*/; do
+    [ -d "$d" ] || continue
+    local id turns
+    id=$(basename "$d")
+    turns=$(zstd -dc "$d/session.v4.jsonl.zstd" 2>/dev/null | grep -c '"type":"turn/start"' || true)
+    if [ "${turns:-0}" -eq 0 ]; then echo "  空会话: $id"; cmd_rm "$id" >/dev/null; n=$((n+1)); fi
+  done
+  echo "清掉 $n 个空会话"
+}
+
+case "${1:-}" in
+  new)      shift; cmd_new "$@" ;;
+  preset)   shift; cmd_preset "$@" ;;
+  perms)    shift; cmd_perms "$@" ;;
+  ls)       cmd_ls ;;
+  show)     shift; cmd_show "$@" ;;
+  rm)       shift; cmd_rm "$@" ;;
+  rm-empty) cmd_rm_empty ;;
+  clean)    shift; cmd_clean "$@" ;;
+  digest)   shift; cmd_digest "$@" ;;
+  archive)  shift; cmd_archive "$@" ;;
+  *) sed -n '2,10p' "$0"; exit 1 ;;
+esac

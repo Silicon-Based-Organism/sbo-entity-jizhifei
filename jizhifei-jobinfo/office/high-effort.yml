@@ -1,0 +1,7 @@
+# 需要动脑子的活：自审、验收、裁决
+# 注意：config 是整体替换，provider/model 必须一起写，否则插件起不来
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: high

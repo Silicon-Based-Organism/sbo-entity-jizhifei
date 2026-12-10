@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# report —— 生成日报/周报的事实底稿（只读数据，不编）
+# 用法: report [daily|weekly]   输出 markdown 到 stdout
+set -uo pipefail
+export PATH="/home/ubuntu/.local/node/bin:/home/ubuntu/.local/share/pnpm:/usr/local/bin:/usr/bin:/bin"
+export HOME="/home/ubuntu"
+
+MODE="${1:-daily}"
+REPO=/home/ubuntu/agent-bundles
+SESS=/home/ubuntu/.dsh/sessions
+DSH_HOME=/home/ubuntu/.dsh
+if [ "$MODE" = "weekly" ]; then SINCE="7 days ago"; else SINCE="1 day ago"; fi
+
+echo "# 纪知非 · $([ "$MODE" = weekly ] && echo 周报 || echo 日报) $(date '+%Y-%m-%d %H:%M')"
+echo
+
+echo "## 我在档案里动了什么"
+git -C "$REPO" --no-pager log --since="$SINCE" --pretty='- %ad %s' --date=format:'%m-%d %H:%M' 2>/dev/null | grep -v '^$' | head -20
+[ -z "$(git -C "$REPO" --no-pager log --since="$SINCE" --oneline 2>/dev/null)" ] && echo "- 没有提交"
+echo
+
+echo "## 这段时间的会话"
+for d in "$SESS"/*/session-*/; do
+  [ -d "$d" ] || continue
+  log="$d/session.v4.jsonl.zstd"
+  zstd -dc "$log" 2>/dev/null | python3 -c '
+import json,sys,os,time
+sid=os.path.basename(sys.argv[1].rstrip("/"))
+first=hdr=None; turns=0; last=None; cwd=""
+for line in sys.stdin:
+    try: d=json.loads(line)
+    except Exception: continue
+    t=d.get("type")
+    if t=="session": cwd=d.get("cwd","")
+    if t=="turn/start": turns+=1
+    if t=="user/message":
+        b=d.get("data",{}).get("content",[])
+        s=" ".join(x.get("text","") for x in b if x.get("type")=="text")
+        if s.strip() and not s.startswith("<system-reminder>"):
+            last=(d.get("time"), s.strip().replace("\n"," ")[:60])
+print("%s\t%s\t%s\t%s\t%s" % (sid, cwd.split("/")[-1], turns, last[0] if last else 0, last[1] if last else ""))
+' "$d"
+done | sort -t$'\t' -k4 -nr | awk -F'\t' -v cutoff="$(date -d "$SINCE" +%s)" '
+$4/1000 >= cutoff {printf "- %s（%s）%s 轮 · %s\n", $1, $2, $3, $5}'
+echo
+
+echo "## 自审与定时任务"
+ls -1t /home/ubuntu/office/logs/review-*.log 2>/dev/null | head -3 | while read -r f; do
+  echo "- $(basename "$f"): $(grep -c '' "$f") 行, 结尾: $(tail -1 "$f" | cut -c1-60)"
+done
+[ -z "$(ls -1 /home/ubuntu/office/logs/review-*.log 2>/dev/null)" ] && echo "- 还没有自审判记录"
+echo "- cron: $(crontab -l 2>/dev/null | grep -c self-review) 条自审任务"
+
+echo
+echo "## 机器状态"
+df -h / | tail -1 | awk '{printf "- 磁盘 %s 已用 %s（余 %s）\n", $2, $5, $4}'
+echo "- 内存: $(free -h | awk '/Mem:/{print $3" / "$2}')"
+echo "- 运行: $(uptime -p 2>/dev/null | sed 's/^up //')"
+echo "- 会话总数: $(find "$SESS" -maxdepth 3 -name 'session.v4.jsonl.zstd' | wc -l)"

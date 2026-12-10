@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# backup —— 把档案推到 GitHub（异地第二副本）
+# 用法: backup [说明]     失败会重试 3 次；网络再差也只记日志，不影响本机
+set -uo pipefail
+export PATH="/home/ubuntu/.local/node/bin:/home/ubuntu/.local/share/pnpm:/usr/local/bin:/usr/bin:/bin"
+export HOME="/home/ubuntu"
+
+REPO=/home/ubuntu/agent-bundles
+LOG_DIR=/home/ubuntu/office/logs
+LOG="$LOG_DIR/backup-$(date +%Y%m%d).log"
+MSG="${1:-自动备份 $(date '+%F %H:%M')}"
+mkdir -p "$LOG_DIR"
+
+cd "$REPO" || exit 1
+
+# 0. 先把"我的手"搬进版本库：office 那堆脚本和逛街笔记原来一份都没进 git，只有本地 .bak
+#    排除：logs（含 token 与运行痕迹）、private、inbox（运行时数据）
+JOB="$REPO/jizhifei-jobinfo/office"
+mkdir -p "$JOB"
+for d in bin world diary; do
+  [ -d "/home/ubuntu/office/$d" ] && rsync -a --delete     --exclude '*.bak-*' --exclude '__pycache__'     "/home/ubuntu/office/$d/" "$JOB/$d/"
+done
+for f in high-effort.yml low-effort.yml lead-overlay.yml README.md; do
+  [ -f "/home/ubuntu/office/$f" ] && cp -p "/home/ubuntu/office/$f" "$JOB/$f"
+done
+
+# 1. 有改动就先提交
+if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+  git add -A
+  git -c user.name="纪知非" -c user.email="laoji@local" commit -qm "$MSG" || true
+  echo "$(date '+%F %T') 已提交: $MSG" >> "$LOG"
+fi
+
+# 2. 推，失败重试
+for i in 1 2 3; do
+  if timeout 120 git push -q origin HEAD 2>>"$LOG"; then
+    echo "$(date '+%F %T') 推送成功（第 $i 次尝试）" >> "$LOG"
+    exit 0
+  fi
+  echo "$(date '+%F %T') 第 $i 次推送失败，等 $((i*20)) 秒重试" >> "$LOG"
+  sleep $((i*20))
+done
+
+echo "$(date '+%F %T') 三次都失败，本轮放弃（本地已提交，下次补推）" >> "$LOG"
+exit 1

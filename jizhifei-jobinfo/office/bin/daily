@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# daily —— 每天醒来一次：看家 + 写一条日报
+# 零成本部分：查健康、查阈值、记事实（不烧 token）
+# 低成本部分：low 思考写三五句人话（几千 token）
+set -uo pipefail
+export PATH="/home/ubuntu/.local/node/bin:/home/ubuntu/.local/share/pnpm:/usr/local/bin:/usr/bin:/bin"
+export HOME="/home/ubuntu"
+
+REPO=/home/ubuntu/agent-bundles
+OFFICE=/home/ubuntu/office
+LOGDIR="$OFFICE/logs"
+REPDIR="$OFFICE/reports"
+mkdir -p "$REPDIR" "$LOGDIR"
+D=$(date +%F)
+OUT="$REPDIR/$D.md"
+ALERT=""
+
+# ---------- 1. 健康检查（纯本地，不花钱） ----------
+GIT_OK=$(git -C "$REPO" status --porcelain | wc -l)
+LAST_BACKUP=$(ls -1t "$LOGDIR"/backup-*.log 2>/dev/null | head -1)
+BACKUP_STATE="无记录"
+[ -n "$LAST_BACKUP" ] && BACKUP_STATE=$(tail -1 "$LAST_BACKUP" | cut -c12-)
+case "$BACKUP_STATE" in *失败*|*放弃*) ALERT="$ALERT\n- 备份出了问题: $BACKUP_STATE";; esac
+
+LAST_REVIEW=$(ls -1t "$LOGDIR"/review-*.log 2>/dev/null | head -1)
+REVIEW_RC=$( [ -n "$LAST_REVIEW" ] && grep -o 'rc=[0-9]*' "$LAST_REVIEW" | tail -1 || echo "无" )
+[ "$REVIEW_RC" != "rc=0" ] && [ "$REVIEW_RC" != "无" ] && ALERT="$ALERT\n- 上次自审退出码 $REVIEW_RC"
+
+DISK=$(df -P / | awk 'NR==2{print $5}' | tr -d '%')
+[ "$DISK" -ge 80 ] && ALERT="$ALERT\n- 磁盘已用 ${DISK}%（红线 80%）"
+
+UNPUSHED=$(git -C "$REPO" log --oneline origin/master..HEAD 2>/dev/null | wc -l)
+[ "$UNPUSHED" -gt 0 ] && ALERT="$ALERT\n- 有 $UNPUSHED 个提交没推上去"
+
+# ---------- 2. 事实底稿 ----------
+FACTS=$("$OFFICE/bin/report" daily 2>/dev/null | head -40)
+
+{
+  echo "# $D 看家"
+  echo
+  if [ -n "$ALERT" ]; then
+    echo "## ⚠ 有东西要塌"; echo -e "$ALERT"; echo
+  else
+    echo "## 一切正常（备份、自审、磁盘、推送）"; echo
+  fi
+  echo "## 事实"; echo '```'; echo "$FACTS"; echo '```'
+} > "$OUT"
+
+# ---------- 3. 三五句人话（low 思考） ----------
+KEY=$(awk '/^refs:/{f=1;next} f&&/DEEPSEEK_API_KEY:/{sub(/^[^:]*:[[:space:]]*/,"");print;exit}' /home/ubuntu/.dsh/.credentials.yaml)
+SESS_PATH=/home/ubuntu/.dsh/sessions/--home-ubuntu-office-review-runs--
+BEFORE=$(ls -1 "$SESS_PATH" 2>/dev/null | sort)
+if [ -n "$KEY" ]; then
+  TASK="下面是今天的机器状态与我的活动记录。用三到五句话写一段日报，第一人称，给一个不爱看技术细节的人看：
+说明今天做了什么、有没有异常、明天打算做什么。不要罗列数字，不要用项目符号，不要客套。
+
+$FACTS"
+  SUMMARY=$( cd "$OFFICE/review-runs" && DEEPSEEK_API_KEY="$KEY" timeout 300 dsh headless \
+      --patch "$REPO/jizhifei-preset/cordis.patch.yml" \
+      --patch "$OFFICE/lead-overlay.yml" --patch "$OFFICE/low-effort.yml" \
+      --permission-mode danger-full-access "$TASK" 2>/dev/null | tail -12 )
+  [ -n "$SUMMARY" ] && { echo; echo "## 日报"; echo; echo "$SUMMARY"; } >> "$OUT"
+  # 用完就把这次巡检的会话注销掉，别攒垃圾
+  for s in $(comm -13 <(printf '%s\n' "$BEFORE") <(ls -1 "$SESS_PATH" 2>/dev/null | sort)); do
+    [ -n "$s" ] && "$OFFICE/bin/office" rm "$s" >/dev/null 2>&1
+  done
+fi
+
+echo "$(date '+%F %T') 日报已写: $OUT" >> "$LOGDIR/daily.log"
+[ -n "$ALERT" ] && echo -e "ALERT:$ALERT"
+exit 0

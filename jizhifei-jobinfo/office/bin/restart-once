@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# 一次性重启后端，并把这条 cron 自己摘掉
+set -uo pipefail
+export PATH="/home/ubuntu/.local/node/bin:/home/ubuntu/.local/share/pnpm:/usr/local/bin:/usr/bin:/bin"
+export HOME=/home/ubuntu
+cd /home/ubuntu/agent-bundles || exit 1
+RESTART_DELAY=5 ./dsh-restart.sh >> logs/restart.log 2>&1
+crontab -l 2>/dev/null | grep -v 'office/bin/restart-once' | crontab -

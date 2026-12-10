@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""算 token 用量与估算花费。
+
+用法:
+  cost            今天（本地自然日，00:00 起）
+  cost 7          最近 7 个自然日（含今天）
+  cost --money    只打印一个数字：今天花掉的人民币元（全部会话合计）
+  cost --world    只打印一个数字：今天"出门逛街"那摊花了多少钱（只算 office-world 工作区的会话）
+                  他的口径（2026-12-09）：¥5 是**单独给逛街**的预算，不能拿干活的钱去抵
+
+口径（2026-12-09 改，之前的算法有错）:
+  1. 按"自然日零点"切，不按"滚动 24 小时"——否则昨天晚上的会话会被算进今天。
+  2. 按**每条请求自己的时间**过滤与计价，不按会话文件整体求和——
+     跨天的长会话（跑过午夜的那种）会把昨天的量算进今天，这是 12-09 误报 ¥5.25 的根因。
+  3. 计价拆三段：未命中输入 / 缓存命中输入 / 输出，价格随该请求所在时段（高峰/低谷）取。
+"""
+import json, os, subprocess, sys, glob
+from datetime import datetime, timedelta, timezone
+
+TZ = timezone(timedelta(hours=8))
+SESS = os.path.expanduser('~/.dsh/sessions')
+ARCHIVE = os.path.expanduser('~/.dsh/sessions-archive')   # 逛完的会话挪到这里，账不能跟着没了
+RATE_CNY = 7.1
+
+args = [a for a in sys.argv[1:]]
+MONEY = '--money' in args
+WORLD_ONLY = '--world' in args
+if WORLD_ONLY:
+    MONEY = True
+args = [a for a in args if not a.startswith('--')]
+DAYS = max(1, int(args[0])) if args else 1
+
+now = datetime.now(TZ)
+day0 = datetime.combine(now.date(), datetime.min.time(), TZ)
+start = day0 - timedelta(days=DAYS - 1)
+cutoff_ms = int(start.timestamp() * 1000)
+
+
+def prices(dt):
+    """返回 (未命中输入, 缓存命中输入, 输出) 的美元/百万 token 单价。高峰=周一至周五 01-04 / 06-10 UTC。"""
+    u = dt.astimezone(timezone.utc)
+    peak = u.weekday() < 5 and (1 <= u.hour < 4 or 6 <= u.hour < 10)
+    return (0.30, 0.006, 1.20) if peak else (0.15, 0.003, 0.60)
+
+
+rows = []
+logs = glob.glob(SESS + '/*/*/session.v4.jsonl.zstd') + glob.glob(ARCHIVE + '/*/*/session.v4.jsonl.zstd')
+if WORLD_ONLY:                       # 只算逛街那摊的账，别把干活的用量算进来
+    logs = [p for p in logs if 'office-world' in p]
+for log in logs:
+    try:
+        raw = subprocess.run(['zstd', '-dc', log], capture_output=True).stdout.decode('utf-8', 'replace')
+    except Exception:
+        continue
+    cwd = '?'
+    req = tin = thit = tout = 0
+    usd = 0.0
+    first = last = None
+    for line in raw.splitlines():
+        try:
+            e = json.loads(line)
+        except Exception:
+            continue
+        if e.get('type') == 'session':
+            cwd = e.get('cwd', '?')
+        d = e.get('data')
+        if not isinstance(d, dict):
+            continue
+        u, ms = d.get('usage'), e.get('time')
+        if not isinstance(u, dict) or not ms or 'inputTokens' not in u:
+            continue
+        if ms < cutoff_ms:          # 逐条按请求时间过滤，不按文件
+            continue
+        i = int(u.get('inputTokens') or 0)
+        c = int(u.get('cacheReadTokens') or 0)
+        o = int(u.get('outputTokens') or 0)
+        im, ih, op = prices(datetime.fromtimestamp(ms / 1000, TZ))
+        usd += i / 1e6 * im + c / 1e6 * ih + o / 1e6 * op
+        tin += i; thit += c; tout += o; req += 1
+        first = ms if first is None else min(first, ms)
+        last = ms if last is None else max(last, ms)
+    if req:
+        rows.append((os.path.basename(os.path.dirname(log)), cwd, req, tin, thit, tout, usd, first, last))
+
+total_usd = sum(r[6] for r in rows)
+
+if MONEY:
+    print(f"{total_usd * RATE_CNY:.2f}")
+    sys.exit(0)
+
+rows.sort(key=lambda r: r[7])
+label = '今天' if DAYS == 1 else f'最近 {DAYS} 天'
+print(f"{label}（自 {start:%m-%d %H:%M} 起，按每条请求的时间计入）\n")
+print(f"{'会话':<44}{'请求':>5}{'输入(未命中)':>13}{'缓存命中':>13}{'输出':>9}{'¥':>8}  时段")
+for sid, cwd, req, tin, thit, tout, usd, first, last in rows:
+    span = f"{datetime.fromtimestamp(first/1000, TZ):%m-%d %H:%M}~{datetime.fromtimestamp(last/1000, TZ):%H:%M}"
+    print(f"{sid[:42]:<44}{req:>5}{tin:>13,}{thit:>13,}{tout:>9,}{usd*RATE_CNY:>8.2f}  {span}")
+print('-' * 110)
+print(f"{'合计':<44}{sum(r[2] for r in rows):>5}{sum(r[3] for r in rows):>13,}"
+      f"{sum(r[4] for r in rows):>13,}{sum(r[5] for r in rows):>9,}{total_usd*RATE_CNY:>8.2f}")
+print()
+print(f"估算花费: ¥{total_usd*RATE_CNY:.2f}（约 ${total_usd:.3f}，汇率 {RATE_CNY}）")
+print("单价: deepseek-flash 高峰期 未命中 $0.30 / 命中 $0.006 / 输出 $1.20 每百万 token，低谷半价；")
+print("      价格按每条请求自己的时间取（不是按现在的时刻取）。")

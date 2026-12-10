@@ -1,0 +1,6 @@
+# 让 headless 创建出来的会话默认就是"纪知非(jizhifei)"这个模式
+- insert:
+    - id: agent-preset-registry
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: jizhifei

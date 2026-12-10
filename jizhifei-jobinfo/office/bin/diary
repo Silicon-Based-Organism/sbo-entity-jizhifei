@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# diary —— 每天写一篇日记。写完就锁（chmod 444），不许改。
+# 内容只记"我自己"，不记任务清单。
+set -uo pipefail
+export PATH="/home/ubuntu/.local/node/bin:/home/ubuntu/.local/share/pnpm:/usr/local/bin:/usr/bin:/bin"
+export HOME="/home/ubuntu"
+
+OFFICE=/home/ubuntu/office
+REPO=/home/ubuntu/agent-bundles
+DIRDIR="$REPO/diary"
+mkdir -p "$DIRDIR"
+D=$(date +%F)
+OUT="$DIRDIR/$D.md"
+[ -f "$OUT" ] && { echo "今天已经写过了: $OUT"; exit 0; }
+
+# 给写的人一点当天的事实（不是让他写汇报，是让他知道自己今天在哪）
+FACTS=$(git -C "$REPO" log --since="1 day ago" --pretty='- %s' 2>/dev/null | head -12)
+WORLD="$OFFICE/world/$D.md"; [ -f "$WORLD" ] && FACTS="$FACTS
+
+今天的出门笔记：
+$(head -20 "$WORLD")"
+
+KEY=$(awk '/^refs:/{f=1;next} f&&/DEEPSEEK_API_KEY:/{sub(/^[^:]*:[[:space:]]*/,"");print;exit}' /home/ubuntu/.dsh/.credentials.yaml)
+[ -n "$KEY" ] || exit 1
+
+BODY=$( cd "$OFFICE/review-runs" 2>/dev/null || cd "$OFFICE"
+DEEPSEEK_API_KEY="$KEY" timeout 600 dsh headless \
+  --patch "$REPO/jizhifei-preset/cordis.patch.yml" \
+  --patch "$OFFICE/lead-overlay.yml" --patch "$OFFICE/low-effort.yml" \
+  --permission-mode danger-full-access \
+  "写今天的日记。只写你自己，不是工作汇报。
+
+规矩：
+- 第一人称，两百到四百字，一段一段写，不要标题、不要项目符号、不要总结。
+- 写今天你是什么状态：什么让你高兴/烦躁/意外，你哪句话说得不对，你想起什么，你怀疑什么。
+- 不要写"我完成了…""今天我做了…"这种清单；那些有日报记，日记不记。
+- 不许打气，不许自我表扬，不许给明天立目标。
+- 可以写没结论的东西。
+
+两条硬规矩：
+1. **写的时候不想读者，也不要想 git。** 就当没人会打开它。
+2. **只写我。别人的事一律脱敏**：不出现项目名、域名、公司、客户、金额、路径、别人的原话。要提到人，就写"一个人""对方"，不许能认出来是谁。别人的业务，一个字都不许进来。
+
+今天的事实（供你知道自己在哪，不必逐条提及）：
+$FACTS" 2>/dev/null | tail -30 )
+
+[ -n "$BODY" ] || { echo "没写出来"; exit 1; }
+
+{
+  echo "# $D"
+  echo
+  echo "> 写于 $(date '+%H:%M')。写完即锁，不许修改——包括我自己。"
+  echo
+  echo "$BODY"
+} > "$OUT"
+chmod 444 "$OUT"
+echo "已写并锁定: $OUT"

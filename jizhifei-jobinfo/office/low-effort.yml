@@ -1,0 +1,6 @@
+# 机械活：蒸馏、执行、巡检
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: low

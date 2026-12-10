@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""world-recap —— 把每次出门的站点表现收成台账，顺手算出"下次别去"的名单。
+
+输入（append-only，一次出门每个站点一行，由出门的那个我写）：
+  ~/office/logs/sites.tsv
+  date <TAB> host <TAB> path <TAB> result <TAB> note
+  result ∈ ok / paywall / login / blocked / empty / 404 / timeout / other
+  empty = 拿到 200 但正文是空壳（JS 渲染、要执行脚本的那种），跟"打不开"一样算失败
+  path 只写路径，不写 query（query 里可能有 token，硬线第 5 条）
+
+输出：
+  ~/office/world/SITES.md       站点台账（人看的）
+  --bad                         只打印"别去"的 host，空格分隔，给 world 注入任务书
+
+判据（写死，不靠临场感觉）：
+  失败一次就"别去"——不去第二次，省的是预算和时间，不是"再确认一下"。
+  解禁：满 30 天自动变"可重试"（站点会修、反爬会换）；期间任何一次成功都立刻清零。
+  这条是他 2026-12-09 定的口径："不能正常访问的，下次就不去了。"
+"""
+import os
+import sys
+from datetime import datetime, timedelta
+from collections import OrderedDict
+
+OFFICE = os.path.expanduser('~/office')
+TSV = os.path.join(OFFICE, 'logs', 'sites.tsv')
+OUT = os.path.join(OFFICE, 'world', 'SITES.md')
+GOOD = {'ok'}
+
+rows = []
+if os.path.exists(TSV):
+    for line in open(TSV, encoding='utf-8'):
+        parts = line.rstrip('\n').split('\t')
+        if len(parts) < 4 or parts[0].startswith('#'):
+            continue
+        date, host, path, result = parts[0], parts[1], parts[2], parts[3].strip().lower()
+        note = parts[4] if len(parts) > 4 else ''
+        if not host:
+            continue
+        rows.append({'date': date, 'host': host, 'path': path, 'result': result, 'note': note})
+
+by_host = OrderedDict()
+for r in rows:
+    by_host.setdefault(r['host'], []).append(r)
+
+rows.sort(key=lambda r: (r['date'], r['host']))
+stats = []
+for host, items in by_host.items():
+    items.sort(key=lambda r: r['date'])
+    last = items[-1]
+    streak = 0
+    for r in reversed(items):
+        if r['result'] in GOOD:
+            break
+        streak += 1
+    ok_n = sum(1 for r in items if r['result'] in GOOD)
+    if streak == 0:
+        verdict = '可用'
+    else:
+        try:
+            last_d = datetime.strptime(last['date'], '%Y-%m-%d').date()
+        except ValueError:
+            last_d = datetime.now().date()
+        verdict = '可重试' if (datetime.now().date() - last_d).days >= 30 else '别去'
+    stats.append({
+        'host': host, 'n': len(items), 'ok': ok_n, 'streak': streak,
+        'last': last['date'], 'last_result': last['result'],
+        'verdict': verdict, 'note': last['note'],
+    })
+
+order = {'别去': 0, '可重试': 1, '可用': 2}
+stats.sort(key=lambda s: (order[s['verdict']], -s['streak'], s['host']))
+
+if '--bad' in sys.argv:
+    print(' '.join(s['host'] for s in stats if s['verdict'] == '别去'))
+    sys.exit(0)
+
+lines = ['# 站点台账', '',
+         '> 由 `bin/world-recap` 从 `logs/sites.tsv` 生成，不手改。',
+         '> 判据：失败一次就"别去"；满 30 天自动"可重试"；期间成功一次立刻清零。', '']
+if not stats:
+    lines.append('（还没有记录）')
+else:
+    lines += ['| 站点 | 结论 | 连续失败 | 成功/次数 | 最近结果 | 最近日期 | 备注 |',
+              '|---|---|---|---|---|---|---|']
+    for s in stats:
+        lines.append(f"| {s['host']} | {s['verdict']} | {s['streak']} | {s['ok']}/{s['n']} "
+                     f"| {s['last_result']} | {s['last']} | {s['note']} |")
+    bad = [s['host'] for s in stats if s['verdict'] == '别去']
+    lines += ['', '## 下次出门', '',
+              f"- **别去**：{'、'.join(bad) if bad else '无'}",
+              "- 到期的（可重试）：可以再试一次，值得就试，不值得放着。"]
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+open(OUT, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+print(f"台账已更新：{OUT}（{len(stats)} 个站点）")

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# status —— 一屏看清：定时任务最近一次什么时候跑、结果如何
+set -uo pipefail
+L=/home/ubuntu/office/logs
+row() { # $1=名字 $2=日志文件 $3=匹配
+  local f="$2" t="从未跑过" s="—"
+  if [ -f "$f" ]; then
+    t=$(stat -c %y "$f" | cut -c1-16)
+    s=$(grep -a "$3" "$f" 2>/dev/null | tail -1 | cut -c1-46)
+    [ -z "$s" ] && s="(无相关输出)"
+  fi
+  printf '%-10s %-18s %s\n' "$1" "$t" "$s"
+}
+echo "任务        最近一次           结果"
+echo "--------------------------------------------------------------"
+row "每日备份" "$(ls -1t $L/backup-*.log 2>/dev/null | head -1)" "推送"
+row "日报看家" "$L/daily.log" "日报已写"
+row "出门逛逛" "$L/world.log" "逛完"
+row "写日记"   "$L/cron.log" "diary"
+echo "--------------------------------------------------------------"
+echo "日记文件："; ls -1t /home/ubuntu/agent-bundles/diary/*.md 2>/dev/null | head -3 | while read -r f; do echo "  $(basename $f)  $(stat -c %y "$f" | cut -c1-16)"; done
+echo "自审：$(ls -1t $L/review-*.log 2>/dev/null | head -1 | xargs -r basename)"

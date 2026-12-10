@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""把一条会话的正文抽成纯文本。用法: session-text <session目录> [字符上限]"""
+import json, os, subprocess, sys
+
+d = sys.argv[1]
+cap = int(sys.argv[2]) if len(sys.argv) > 2 else 14000
+log = os.path.join(d, 'session.v4.jsonl.zstd')
+raw = subprocess.run(['zstd', '-dc', log], capture_output=True).stdout.decode('utf-8', 'replace')
+
+out = []
+hdr = {}
+for line in raw.splitlines():
+    try:
+        e = json.loads(line)
+    except Exception:
+        continue
+    t = e.get('type')
+    if t == 'session':
+        hdr = e
+    elif t == 'user/message':
+        blocks = e.get('data', {}).get('content', [])
+        txt = ' '.join(b.get('text', '') for b in blocks if b.get('type') == 'text').strip()
+        if txt and not txt.startswith('<system-reminder>'):
+            out.append(('我', txt))
+    elif t == 'assistant/message':
+        blocks = e.get('data', {}).get('message', {}).get('content', [])
+        txt = ' '.join(b.get('text', '') for b in blocks if b.get('type') == 'text').strip()
+        if txt:
+            out.append(('我', txt))
+
+body = '\n\n'.join('[%s] %s' % (who, txt) for who, txt in out)
+if len(body) > cap:
+    body = body[:cap] + '\n…（截断）'
+print('# 会话 %s' % os.path.basename(d.rstrip('/')))
+print('# 工作区 %s' % hdr.get('cwd', '?'))
+print()
+print(body)
