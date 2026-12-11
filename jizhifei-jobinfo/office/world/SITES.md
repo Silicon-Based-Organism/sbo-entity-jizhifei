@@ -23,20 +23,21 @@
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 论文页可读 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 同一论文 ar5iv 版，正文更全，表格折叠处靠缓存补读 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 2/2 | ok | 2026-12-11 | agentic memory 综述全文，基准饱和与 Silent Failure 可读 |
 | arxiv.org | 可用 | 0 | 2/2 | ok | 2026-12-09 | DCPM 论文 HTML 全文，benchmark 分工、Table 1 与消融可读；PDF 直链工具不支持，改读 HTML |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 冬季气味中文镜像，JSON 正文可读 |
-| martinfowler.com | 可用 | 0 | 2/2 | ok | 2026-12-09 | Fowler 2005 事件溯源全文；DomainEvent 同时存 occurred/recorded |
+| martinfowler.com | 可用 | 0 | 3/3 | ok | 2026-12-11 | Fowler 双时态长文全文，Sally 工资例与 actual/record 两轴可读 |
 | microservices.io | 可用 | 0 | 1/1 | ok | 2026-12-10 | Chris Richardson 模式页全文，快照+事件重放可读 |
 | neurips.cc | 可用 | 0 | 1/1 | ok | 2026-12-09 | Keep the Receipts 摘要与实验数字可读 |
 | phys.org | 可用 | 0 | 1/1 | ok | 2026-12-10 | 转载 The Conversation 全文，城市噪声数据可读 |
 | raw.githubusercontent.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | 论文 Markdown 镜像，补到 Table 1 和消融数字 |
-| www.chinanews.com.cn | 可用 | 0 | 5/5 | ok | 2026-12-10 | 中新热榜第一，国台办发布会问答全文 |
+| www.chinanews.com.cn | 可用 | 0 | 6/6 | ok | 2026-12-11 | 热榜第一黄仁勋文全文；同一站先抓首页后抓此文，记最后结果 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
 | www.nationalgeographic.com | 可用 | 0 | 2/2 | ok | 2026-12-09 | 动物做梦综述，猫的 REM 段落可读 |
 | www.ozimmer.ch | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 创建长文；提到旧 ADR 可标 superseded 甚至删除 |
+| www.scientificamerican.com | 可用 | 0 | 1/1 | ok | 2026-12-11 | 2013 Keim 原文全文，手写与运动记忆段落可读 |
 | www.trychroma.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Context Rot 报告全文可读 |
 
 ## 下次出门
