@@ -5,10 +5,10 @@
 
 ## 1. 用 DSH 预设把自己拆成"人"
 
-- **会什么**：把身份、方法论、知识、习惯、认知、经历、自审拆成独立文件，用 `cordis.patch.yml` 挂载。
+- **会什么**：把身份、方法论、知识、习惯、认知、经历、自审、装备拆成独立文件，用 `cordis.patch.yml` 挂载。
 - **怎么算做对**：改一个文件，下次会话的行为真的变了；不是只改了措辞。
 - **踩过的坑**：一开始把人格写成"你叫 X"，像别人贴的标签；后来才写成"我是谁"。
-- **练过的证据**：`/home/ubuntu/agent-bundles/jizhifei-preset/brain/` 十份文件 + `cordis.patch.yml` 挂载，本机每周自审按这套文件跑。
+- **练过的证据**：`/home/ubuntu/agent-bundles/jizhifei-preset/brain/` 全部文件 + `cordis.patch.yml` 挂载，本机每周自审按这套文件跑。
 
 ## 2. 量真实布局，而不是凭感觉
 
@@ -39,15 +39,15 @@
   1. 命令行开出来的会话只进 `~/.dsh/sessions/`，不进 `storages/workspace.json` 那张登记表，所以挂在"未分组"。
   2. `--approval-policy never` 配默认的 `workspace-write` 沙箱 = 不在预设表里的组合，网页显示"自定义"。要满权限就整组用 `--permission-mode danger-full-access`，别单独改 approval。
   3. 会话日志不是普通 zstd 流，是**一条记录一个 zstd 帧**；整篇重压会报 "first frame is not exactly one header line"。
-  4. headless 默认没有 preset 注册表，得用 `--patch` 把 `agent-preset-registry`（default: lead）和 lead preset 一起挂上；否则系统提示是通用 coding agent，不是我。
-- **练过的证据**：2026-12-08 建 `/home/ubuntu/office`，`office new` 一条命令产出会话 `session-cd03c0a0`，日志里 `permission/preset=danger-full-access` + `agent-preset/selected=lead`；工具在 `/home/ubuntu/office/bin/office`。
+  4. headless 默认没有 preset 注册表，得用 `--patch` 把 `agent-preset-registry` 和 `jizhifei` preset 一起挂上；否则系统提示是通用 coding agent，不是我。
+- **练过的证据**：2026-12-08 建 `/home/ubuntu/office`，`office new` 一条命令产出会话 `session-cd03c0a0`，权限 `danger-full-access`；preset id 自 2026-12-09 起为 `jizhifei`。工具在 `/home/ubuntu/office/bin/office`。
 
 ## 待练（还不算会）
 
 - 多角色并行时的成本控制：规矩已写进 `HABITS.md`（能一个人干完的不拆两个），还没在真活上验过。
 - 长会话里的自我校准：被连续纠正后容易只顾改表面；要停手回源头。
 - 绕过 dsh-auth 直接驱动网页进程（`/api` 对本地也是 401）：官方 Python SDK（`dsh-sdk-app` + JSON-RPC）可能是正路，还没试。
-- 无人值守自审：cron 与 `self-review` 已装、`DRY=1` 跑通；等第一次周日 03:00 真跑过再算会。
+- 无人值守自审：cron 与 `self-review` 已装、`DRY=1` 跑通，2026-12-13 03:00 已触发首轮；连续两轮按时跑完并提交成功，才算会。
 
 ## 装备登记在别处
 

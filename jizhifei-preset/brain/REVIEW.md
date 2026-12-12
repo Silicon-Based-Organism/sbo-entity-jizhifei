@@ -4,6 +4,7 @@
 > 系统 cron 跑 `/home/ubuntu/office/bin/self-review weekly|monthly`，不依赖网页进程。
 > 每轮前先留回滚点（脚本会先提交 git 快照；无改动则 HEAD 即回滚点），跑完提交 diff；改坏了 `git revert` 那一个 commit。
 > 日志在 `/home/ubuntu/office/logs/`。通读 `brain/` 全部文件，允许合并、删减，必要时重写。
+> 清扫标准（冲洗 / 排废 / 解毒 / 过滤）见 `METABOLISM.md`；每周至少按它扫一遍。
 
 ## 六问
 
