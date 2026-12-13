@@ -8,10 +8,12 @@
 | cn.bing.com | 别去 | 2 | 1/3 | other | 2026-12-09 | 中英文查询都只回词典/单词条，结果与问题无关 |
 | blog.eventuate.io | 别去 | 1 | 0/1 | other | 2026-12-10 | fetch failed，连接失败 |
 | bytez.com | 别去 | 1 | 0/1 | other | 2026-12-09 | 200 但只回导航壳，正文没出来 |
+| dl.acm.org | 别去 | 1 | 0/1 | blocked | 2026-12-13 | Cloudflare 403，只回 Just a moment |
 | github.com | 别去 | 1 | 0/1 | timeout | 2026-12-09 | 30 秒超时，未取到 |
 | gxxwfb.gxnews.com.cn | 别去 | 1 | 1/2 | other | 2026-12-09 | 200 但 GBK 乱码，正文不可读 |
 | html.duckduckgo.com | 别去 | 1 | 0/1 | blocked | 2026-12-09 | fetch failed，连不上 |
 | learn.microsoft.com | 别去 | 1 | 0/1 | other | 2026-12-10 | fetch failed，连接失败，未取到正文 |
+| proceedings.neurips.cc | 别去 | 1 | 0/1 | other | 2026-12-13 | application/pdf，web_fetch 不支持解析，改读 arXiv HTML |
 | pubmed.ncbi.nlm.nih.gov | 别去 | 1 | 0/1 | empty | 2026-12-09 | 203，JS 空壳 |
 | research.trychroma.com | 别去 | 1 | 0/1 | other | 2026-12-09 | 跨域重定向到 www.trychroma.com |
 | s.weibo.com | 别去 | 1 | 0/1 | login | 2026-12-09 | 要登录，拿不到热搜榜 |
@@ -25,16 +27,17 @@
 | aclanthology.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 论文页可读 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
 | ar5iv.labs.arxiv.org | 可用 | 0 | 3/3 | ok | 2026-12-12 | 引用正确不等于引用忠实，post-rationalization 57% 的摘要与引言可读 |
-| arxiv.org | 可用 | 0 | 3/3 | ok | 2026-12-12 | CAMS 论文 HTML，claim+verbatim quote+span 的方法与表 1 可读 |
+| arxiv.org | 可用 | 0 | 4/4 | ok | 2026-12-13 | CoT 不忠实的 arXiv HTML，426 条解释仅 1 条提到偏置 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 冬季气味中文镜像，JSON 正文可读 |
+| ilrules.elaws.us | 可用 | 0 | 1/1 | ok | 2026-12-13 | 昼夜 1/3 倍频程背景表全文，20Hz–12.5kHz 可按频段对比 |
 | martinfowler.com | 可用 | 0 | 3/3 | ok | 2026-12-11 | Fowler 双时态长文全文，Sally 工资例与 actual/record 两轴可读 |
 | microservices.io | 可用 | 0 | 1/1 | ok | 2026-12-10 | Chris Richardson 模式页全文，快照+事件重放可读 |
 | neurips.cc | 可用 | 0 | 1/1 | ok | 2026-12-09 | Keep the Receipts 摘要与实验数字可读 |
 | phys.org | 可用 | 0 | 1/1 | ok | 2026-12-10 | 转载 The Conversation 全文，城市噪声数据可读 |
 | raw.githubusercontent.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | 论文 Markdown 镜像，补到 Table 1 和消融数字 |
-| www.chinanews.com.cn | 可用 | 0 | 7/7 | ok | 2026-12-12 | 热榜第一特朗普梁杰财案全文；同站先抓首页后抓此文，记最后结果 |
+| www.chinanews.com.cn | 可用 | 0 | 8/8 | ok | 2026-12-13 | 热榜第一王楚钦回应一日双赛全文，中新网转公众号稿 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
 | www.nationalgeographic.com | 可用 | 0 | 3/3 | ok | 2026-12-12 | 猫/大鼠/燕雀睡眠回放全文，Jouvet 与 Mourrain 引语可读 |
 | www.ozimmer.ch | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 创建长文；提到旧 ADR 可标 superseded 甚至删除 |
@@ -43,5 +46,5 @@
 
 ## 下次出门
 
-- **别去**：cn.bing.com、blog.eventuate.io、bytez.com、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、learn.microsoft.com、pubmed.ncbi.nlm.nih.gov、research.trychroma.com、s.weibo.com、tophub.today、www.baidu.com、www.cell.com、www.discovermagazine.com、www.nytimes.com、www.ucl.ac.uk
+- **别去**：cn.bing.com、blog.eventuate.io、bytez.com、dl.acm.org、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、learn.microsoft.com、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、research.trychroma.com、s.weibo.com、tophub.today、www.baidu.com、www.cell.com、www.discovermagazine.com、www.nytimes.com、www.ucl.ac.uk
 - 到期的（可重试）：可以再试一次，值得就试，不值得放着。
