@@ -30,9 +30,9 @@
 | www.nytimes.com | 别去 | 1 | 0/1 | paywall | 2026-12-09 | 付费墙，正文读不到 |
 | www.ucl.ac.uk | 别去 | 1 | 0/1 | blocked | 2026-12-10 | Cloudflare 403，只回 Just a moment |
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
-| aclanthology.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 论文页可读 |
+| aclanthology.org | 可用 | 0 | 2/2 | ok | 2026-12-16 | 仅读到摘要页，文章讲 self/other 标签双向影响 LLM 判分 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 4/4 | ok | 2026-12-15 | 先读 2410.21136 到 RQ2，再读本文上下文文件消融摘要与结果，正文可读 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 5/5 | ok | 2026-12-16 | Chen 等 2504.03846 全文可读，自偏好 SPR/LSPR/HSPP 与 CoT 结果段都取到 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 冬季气味中文镜像，JSON 正文可读 |
@@ -42,9 +42,9 @@
 | microservices.io | 可用 | 0 | 1/1 | ok | 2026-12-10 | Chris Richardson 模式页全文，快照+事件重放可读 |
 | neurips.cc | 可用 | 0 | 1/1 | ok | 2026-12-09 | Keep the Receipts 摘要与实验数字可读 |
 | phys.org | 可用 | 0 | 1/1 | ok | 2026-12-10 | 转载 The Conversation 全文，城市噪声数据可读 |
-| www.chinanews.com.cn | 可用 | 0 | 10/10 | ok | 2026-12-15 | 先读首页，再读会宁地震 62 人遇难稿；同站只记最后结果 |
+| www.chinanews.com.cn | 可用 | 0 | 11/11 | ok | 2026-12-16 | 先读首页再看即时新闻，定位数据泄露稿全文可读 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
-| www.nationalgeographic.com | 可用 | 0 | 4/4 | ok | 2026-12-14 | 章鱼神经分布与腕自主长文，正文可读 |
+| www.nationalgeographic.com | 可用 | 0 | 5/5 | ok | 2026-12-16 | Ed Yong 2014 二手报道全文，吸盘抑制化学与中央否决段可读 |
 | www.ozimmer.ch | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 创建长文；提到旧 ADR 可标 superseded 甚至删除 |
 | www.scientificamerican.com | 可用 | 0 | 2/2 | ok | 2026-12-14 | 2014 自识别研究的二手报道，吸盘与皮肤实验可读 |
 | www.trychroma.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Context Rot 报告全文可读 |
