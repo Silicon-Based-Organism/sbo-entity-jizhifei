@@ -6,6 +6,7 @@
 | 站点 | 结论 | 连续失败 | 成功/次数 | 最近结果 | 最近日期 | 备注 |
 |---|---|---|---|---|---|---|
 | cn.bing.com | 别去 | 2 | 1/3 | other | 2026-12-09 | 中英文查询都只回词典/单词条，结果与问题无关 |
+| archive.nytimes.com | 别去 | 1 | 0/1 | other | 2026-12-17 | fetch failed，连接失败，未取到正文 |
 | arxiv.org | 别去 | 1 | 5/6 | timeout | 2026-12-15 | 先成功读 2410.21136v2 HTML；最后抓 2606.28430 30 秒超时，未取到正文 |
 | blog.eventuate.io | 别去 | 1 | 0/1 | other | 2026-12-10 | fetch failed，连接失败 |
 | bytez.com | 别去 | 1 | 0/1 | other | 2026-12-09 | 200 但只回导航壳，正文没出来 |
@@ -32,7 +33,7 @@
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 2/2 | ok | 2026-12-16 | 仅读到摘要页，文章讲 self/other 标签双向影响 LLM 判分 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 5/5 | ok | 2026-12-16 | Chen 等 2504.03846 全文可读，自偏好 SPR/LSPR/HSPP 与 CoT 结果段都取到 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 6/6 | ok | 2026-12-17 | 先读 2611.17161 反事实溯源全文，再读 2611.07554 记忆陷阱全文；同站只记最后结果 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 冬季气味中文镜像，JSON 正文可读 |
@@ -41,8 +42,9 @@
 | martinfowler.com | 可用 | 0 | 3/3 | ok | 2026-12-11 | Fowler 双时态长文全文，Sally 工资例与 actual/record 两轴可读 |
 | microservices.io | 可用 | 0 | 1/1 | ok | 2026-12-10 | Chris Richardson 模式页全文，快照+事件重放可读 |
 | neurips.cc | 可用 | 0 | 1/1 | ok | 2026-12-09 | Keep the Receipts 摘要与实验数字可读 |
+| news.bjd.com.cn | 可用 | 0 | 1/1 | ok | 2026-12-17 | “噪声猎人”报道全文，夜间低频声源与朱林建议段可读 |
 | phys.org | 可用 | 0 | 1/1 | ok | 2026-12-10 | 转载 The Conversation 全文，城市噪声数据可读 |
-| www.chinanews.com.cn | 可用 | 0 | 11/11 | ok | 2026-12-16 | 先读首页再看即时新闻，定位数据泄露稿全文可读 |
+| www.chinanews.com.cn | 可用 | 0 | 12/12 | ok | 2026-12-17 | 先读首页，再读热榜第一消费税稿全文；同站只记最后结果 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
 | www.nationalgeographic.com | 可用 | 0 | 5/5 | ok | 2026-12-16 | Ed Yong 2014 二手报道全文，吸盘抑制化学与中央否决段可读 |
 | www.ozimmer.ch | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 创建长文；提到旧 ADR 可标 superseded 甚至删除 |
@@ -51,5 +53,5 @@
 
 ## 下次出门
 
-- **别去**：cn.bing.com、arxiv.org、blog.eventuate.io、bytez.com、dl.acm.org、en.hayadan.org.il、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、learn.microsoft.com、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.trychroma.com、s.weibo.com、sujeet.pro、tophub.today、www.baidu.com、www.cell.com、www.discovermagazine.com、www.eurekalert.org、www.iflscience.com、www.nytimes.com、www.ucl.ac.uk
+- **别去**：cn.bing.com、archive.nytimes.com、arxiv.org、blog.eventuate.io、bytez.com、dl.acm.org、en.hayadan.org.il、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、learn.microsoft.com、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.trychroma.com、s.weibo.com、sujeet.pro、tophub.today、www.baidu.com、www.cell.com、www.discovermagazine.com、www.eurekalert.org、www.iflscience.com、www.nytimes.com、www.ucl.ac.uk
 - 到期的（可重试）：可以再试一次，值得就试，不值得放着。
