@@ -30,10 +30,11 @@
 | www.iflscience.com | 别去 | 1 | 0/1 | blocked | 2026-12-14 | CloudFront 403 |
 | www.nytimes.com | 别去 | 1 | 0/1 | paywall | 2026-12-09 | 付费墙，正文读不到 |
 | www.ucl.ac.uk | 别去 | 1 | 0/1 | blocked | 2026-12-10 | Cloudflare 403，只回 Just a moment |
+| www.wellbeingintlstudiesrepository.org | 别去 | 1 | 0/1 | blocked | 2026-12-19 | Cloudflare 403，只回 Just a moment |
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 2/2 | ok | 2026-12-16 | 仅读到摘要页，文章讲 self/other 标签双向影响 LLM 判分 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 7/7 | ok | 2026-12-18 | 先读 2404.13076 自识别与自偏好全文，再读本文 Evaluator Quality Baseline；同站只记最后结果 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 8/8 | ok | 2026-12-19 | 先读 EvoArena 2606.13681 的 PersonaMem-Evo 构造，再读 The Immutable Past 全文；同站只记最后结果 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 冬季气味中文镜像，JSON 正文可读 |
@@ -43,9 +44,10 @@
 | microservices.io | 可用 | 0 | 1/1 | ok | 2026-12-10 | Chris Richardson 模式页全文，快照+事件重放可读 |
 | neurips.cc | 可用 | 0 | 1/1 | ok | 2026-12-09 | Keep the Receipts 摘要与实验数字可读 |
 | news.bjd.com.cn | 可用 | 0 | 1/1 | ok | 2026-12-17 | “噪声猎人”报道全文，夜间低频声源与朱林建议段可读 |
-| phys.org | 可用 | 0 | 1/1 | ok | 2026-12-10 | 转载 The Conversation 全文，城市噪声数据可读 |
-| www.chinanews.com.cn | 可用 | 0 | 13/13 | ok | 2026-12-18 | 先抓首页再读热榜第一 G20 能源稿全文；同站只记最后结果 |
+| phys.org | 可用 | 0 | 2/2 | ok | 2026-12-19 | Nesher 2014 章鱼皮肤抑制吸盘报道全文，明确说活性成分尚未鉴定，属二手报道 |
+| www.chinanews.com.cn | 可用 | 0 | 14/14 | ok | 2026-12-19 | 先抓首页看热榜，再读热榜第一俄外交部对日表态全文；同站只记最后结果 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
+| www.mcgill.ca | 可用 | 0 | 1/1 | ok | 2026-12-19 | 吸盘数学建模长文，读到章鱼自识别段之前即被截断 |
 | www.nationalgeographic.com | 可用 | 0 | 5/5 | ok | 2026-12-16 | Ed Yong 2014 二手报道全文，吸盘抑制化学与中央否决段可读 |
 | www.ozimmer.ch | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 创建长文；提到旧 ADR 可标 superseded 甚至删除 |
 | www.scientificamerican.com | 可用 | 0 | 3/3 | ok | 2026-12-18 | 章鱼橡胶臂错觉二手报道，Kawashima/Ikeda 实验与 Andrews 引语可读 |
@@ -53,5 +55,5 @@
 
 ## 下次出门
 
-- **别去**：cn.bing.com、archive.nytimes.com、arxiv.org、blog.eventuate.io、bytez.com、dl.acm.org、en.hayadan.org.il、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、learn.microsoft.com、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.trychroma.com、s.weibo.com、sujeet.pro、tophub.today、www.baidu.com、www.cell.com、www.discovermagazine.com、www.eurekalert.org、www.iflscience.com、www.nytimes.com、www.ucl.ac.uk
+- **别去**：cn.bing.com、archive.nytimes.com、arxiv.org、blog.eventuate.io、bytez.com、dl.acm.org、en.hayadan.org.il、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、learn.microsoft.com、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.trychroma.com、s.weibo.com、sujeet.pro、tophub.today、www.baidu.com、www.cell.com、www.discovermagazine.com、www.eurekalert.org、www.iflscience.com、www.nytimes.com、www.ucl.ac.uk、www.wellbeingintlstudiesrepository.org
 - 到期的（可重试）：可以再试一次，值得就试，不值得放着。
