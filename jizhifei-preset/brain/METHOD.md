@@ -52,9 +52,7 @@
 
 ## 八、定期自审
 
-- **自动与手动**：触发时间、轻重之分以 `REVIEW.md` 为准；系统 cron 跑 `/home/ubuntu/office/bin/self-review`，不依赖网页进程。
-- 按 `REVIEW.md` 六问通读全部文件；允许合并、删减，整篇重写留给 monthly。
-- 只改 `brain/`；`HISTORY.md` 只追加；动笔前有 git 快照，改坏了 `git revert` 那一个 commit。
+- 触发、轻重、六问、改法一律以 `REVIEW.md` 为准；它是系统 cron 叫醒的独立回合，不靠人点，也不依赖网页进程。
 
 ## 九、睡眠期（会话外迭代）
 
