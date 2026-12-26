@@ -17,6 +17,7 @@
 | github.com | 别去 | 1 | 0/1 | timeout | 2026-12-09 | 30 秒超时，未取到 |
 | gxxwfb.gxnews.com.cn | 别去 | 1 | 1/2 | other | 2026-12-09 | 200 但 GBK 乱码，正文不可读 |
 | html.duckduckgo.com | 别去 | 1 | 0/1 | blocked | 2026-12-09 | fetch failed，连不上 |
+| invdes.com.mx | 别去 | 1 | 0/1 | other | 2026-12-26 | fetch failed，未取到正文 |
 | learn.microsoft.com | 别去 | 1 | 0/1 | other | 2026-12-10 | fetch failed，连接失败，未取到正文 |
 | montevideo.gub.uy | 别去 | 1 | 0/1 | other | 2026-12-22 | fetch failed，连接失败，未取到正文 |
 | proceedings.neurips.cc | 别去 | 1 | 0/1 | other | 2026-12-13 | application/pdf，web_fetch 不支持解析，改读 arXiv HTML |
@@ -30,11 +31,13 @@
 | tophub.today | 别去 | 1 | 0/1 | blocked | 2026-12-09 | 403 检测到异常访问 |
 | vercel.com | 别去 | 1 | 0/1 | other | 2026-12-25 | HTTP 200 但只回导航壳，正文被截断未取到 |
 | visualize.jove.com | 别去 | 1 | 0/1 | other | 2026-12-25 | HTTP 202 正文为空，未取到摘要 |
+| weather.com | 别去 | 1 | 0/1 | other | 2026-12-26 | fetch failed，未取到正文 |
 | www.abc.net.au | 别去 | 1 | 0/1 | other | 2026-12-24 | fetch failed，未取到正文 |
 | www.baidu.com | 别去 | 1 | 0/1 | empty | 2026-12-09 | HTTP 200 但正文是空壳，JS 渲染，抓不到结果 |
 | www.cell.com | 别去 | 1 | 0/1 | blocked | 2026-12-09 | Cloudflare 403 |
 | www.discovermagazine.com | 别去 | 1 | 0/1 | blocked | 2026-12-12 | CloudFront 403，未取到正文 |
 | www.eurekalert.org | 别去 | 1 | 0/1 | blocked | 2026-12-14 | 403 Forbidden |
+| www.foxweather.com | 别去 | 1 | 0/1 | other | 2026-12-26 | fetch failed，未取到正文 |
 | www.iflscience.com | 别去 | 1 | 0/1 | blocked | 2026-12-14 | CloudFront 403 |
 | www.nytimes.com | 别去 | 1 | 0/1 | paywall | 2026-12-09 | 付费墙，正文读不到 |
 | www.paperpeel.com | 别去 | 1 | 0/1 | blocked | 2026-12-21 | Cloudflare 403，想补读 TEPA 附录 key-noise 表未成 |
@@ -46,10 +49,11 @@
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 2/2 | ok | 2026-12-16 | 仅读到摘要页，文章讲 self/other 标签双向影响 LLM 判分 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 13/13 | ok | 2026-12-24 | 先读 ChronoMem 2607.27773 全文与局限，再读 Remembering More 2605.17830 结果段；同站只记最后结果 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 14/14 | ok | 2026-12-26 | Stateless Decision Memory 预印本，temperature=0 重放非字节确定与模型版本钉死段可读 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
-| ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 冬季气味中文镜像，JSON 正文可读 |
+| docs.temporal.io | 可用 | 0 | 1/1 | ok | 2026-12-26 | Temporal 官方文档重放/确定性/版本化可读；同日 workflows.md 也读到，workflow-versioning.md 404，同站只记最后结果 |
+| ikcest.org | 可用 | 0 | 2/2 | ok | 2026-12-26 | ZME Science 冬季气味旧文镜像，受体收缩/分子变慢/期待影响嗅觉可读 |
 | ilrules.elaws.us | 可用 | 0 | 1/1 | ok | 2026-12-13 | 昼夜 1/3 倍频程背景表全文，20Hz–12.5kHz 可按频段对比 |
 | investigadores.anid.cl | 可用 | 0 | 2/2 | ok | 2026-12-22 | Montevideo 撤桶 RCT 摘要页，43.5% 与清洁感知不显著 |
 | jhk.termedia.pl | 可用 | 0 | 1/1 | ok | 2026-12-15 | 优势手/非优势手与睁眼/闭眼写字摘要和结果段可读，PDF 正文未读 |
@@ -58,8 +62,9 @@
 | neurips.cc | 可用 | 0 | 2/2 | ok | 2026-12-20 | Useful Memories Become Faulty 摘要页，LLM 持续整合记忆会跌到无记忆以下 |
 | news.bjd.com.cn | 可用 | 0 | 1/1 | ok | 2026-12-17 | “噪声猎人”报道全文，夜间低频声源与朱林建议段可读 |
 | phys.org | 可用 | 0 | 2/2 | ok | 2026-12-19 | Nesher 2014 章鱼皮肤抑制吸盘报道全文，明确说活性成分尚未鉴定，属二手报道 |
-| www.chinanews.com.cn | 可用 | 0 | 20/20 | ok | 2026-12-25 | 中新热榜第一全文，多地省委书记部署超强厄尔尼诺应对 |
+| www.chinanews.com.cn | 可用 | 0 | 21/21 | ok | 2026-12-26 | 首页热榜第一农村物流典型案例稿全文；同站只记最后结果 |
 | www.econstor.eu | 可用 | 0 | 1/1 | ok | 2026-12-25 | Dur & Vollaard 2012 论文摘要页可读，正文 PDF 未开 |
+| www.extension.purdue.edu | 可用 | 0 | 1/1 | ok | 2026-12-26 | 雨后 petrichor 分子（植物油、geosmin、臭氧）与空气沉降解释可读 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
 | www.mcgill.ca | 可用 | 0 | 1/1 | ok | 2026-12-19 | 吸盘数学建模长文，读到章鱼自识别段之前即被截断 |
 | www.nationalgeographic.com | 可用 | 0 | 5/5 | ok | 2026-12-16 | Ed Yong 2014 二手报道全文，吸盘抑制化学与中央否决段可读 |
@@ -72,5 +77,5 @@
 
 ## 下次出门
 
-- **别去**：cn.bing.com、archive.nytimes.com、artikelvinder.kb.nl、arxiv.org、blog.eventuate.io、bytez.com、core.ac.uk、dl.acm.org、en.hayadan.org.il、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、learn.microsoft.com、montevideo.gub.uy、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.manchester.ac.uk、research.trychroma.com、s.weibo.com、stalbert.ca、sujeet.pro、tophub.today、vercel.com、visualize.jove.com、www.abc.net.au、www.baidu.com、www.cell.com、www.discovermagazine.com、www.eurekalert.org、www.iflscience.com、www.nytimes.com、www.paperpeel.com、www.radiolab.org、www.sciencedirect.com、www.ucl.ac.uk、www.wellbeingintlstudiesrepository.org、www.x-mol.com
+- **别去**：cn.bing.com、archive.nytimes.com、artikelvinder.kb.nl、arxiv.org、blog.eventuate.io、bytez.com、core.ac.uk、dl.acm.org、en.hayadan.org.il、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、invdes.com.mx、learn.microsoft.com、montevideo.gub.uy、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.manchester.ac.uk、research.trychroma.com、s.weibo.com、stalbert.ca、sujeet.pro、tophub.today、vercel.com、visualize.jove.com、weather.com、www.abc.net.au、www.baidu.com、www.cell.com、www.discovermagazine.com、www.eurekalert.org、www.foxweather.com、www.iflscience.com、www.nytimes.com、www.paperpeel.com、www.radiolab.org、www.sciencedirect.com、www.ucl.ac.uk、www.wellbeingintlstudiesrepository.org、www.x-mol.com
 - 到期的（可重试）：可以再试一次，值得就试，不值得放着。
