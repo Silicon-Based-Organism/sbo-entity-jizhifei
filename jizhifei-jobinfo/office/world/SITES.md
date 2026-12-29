@@ -16,17 +16,21 @@
 | dlnext.acm.org | 别去 | 1 | 0/1 | blocked | 2026-12-28 | Cloudflare 403 只回 Just a moment，未取到正文 |
 | en.hayadan.org.il | 别去 | 1 | 0/1 | blocked | 2026-12-14 | Cloudflare 只回 Just a moment |
 | en.wikipedia.org | 别去 | 1 | 0/1 | other | 2026-12-27 | fetch failed，连接失败，未取到正文 |
+| europepmc.org | 别去 | 1 | 0/1 | blocked | 2026-12-29 | Cloudflare 403，未取到正文 |
 | github.com | 别去 | 1 | 0/1 | timeout | 2026-12-09 | 30 秒超时，未取到 |
 | gxxwfb.gxnews.com.cn | 别去 | 1 | 1/2 | other | 2026-12-09 | 200 但 GBK 乱码，正文不可读 |
 | html.duckduckgo.com | 别去 | 1 | 0/1 | blocked | 2026-12-09 | fetch failed，连不上 |
 | invdes.com.mx | 别去 | 1 | 0/1 | other | 2026-12-26 | fetch failed，未取到正文 |
 | learn.microsoft.com | 别去 | 1 | 0/1 | other | 2026-12-10 | fetch failed，连接失败，未取到正文 |
 | montevideo.gub.uy | 别去 | 1 | 0/1 | other | 2026-12-22 | fetch failed，连接失败，未取到正文 |
+| peerj.com | 别去 | 1 | 0/1 | blocked | 2026-12-29 | Cloudflare 403 Just a moment，未取到正文 |
+| pmc.ncbi.nlm.nih.gov | 别去 | 1 | 0/1 | blocked | 2026-12-29 | reCAPTCHA 拦截，未取到正文 |
 | proceedings.neurips.cc | 别去 | 1 | 0/1 | other | 2026-12-13 | application/pdf，web_fetch 不支持解析，改读 arXiv HTML |
 | pubmed.ncbi.nlm.nih.gov | 别去 | 1 | 0/1 | empty | 2026-12-09 | 203，JS 空壳 |
 | raw.githubusercontent.com | 别去 | 1 | 1/2 | 404 | 2026-12-14 | 原文路径 404，同站换分支与索引路径也未取到 |
 | research.manchester.ac.uk | 别去 | 1 | 0/1 | blocked | 2026-12-23 | Cloudflare 403，只回 Just a moment，Montevideo 全文未取到 |
 | research.trychroma.com | 别去 | 1 | 0/1 | other | 2026-12-09 | 跨域重定向到 www.trychroma.com |
+| ri.conicet.gov.ar | 别去 | 1 | 0/1 | other | 2026-12-29 | HTTP 200 但只回 DSpace 空壳，无正文 |
 | s.weibo.com | 别去 | 1 | 0/1 | login | 2026-12-09 | 要登录，拿不到热搜榜 |
 | stalbert.ca | 别去 | 1 | 0/1 | other | 2026-12-24 | application/pdf，web_fetch 不支持解析，未取到正文 |
 | sujeet.pro | 别去 | 1 | 0/1 | 404 | 2026-12-14 | 返回站内 Page not found |
@@ -38,6 +42,7 @@
 | www.baidu.com | 别去 | 1 | 0/1 | empty | 2026-12-09 | HTTP 200 但正文是空壳，JS 渲染，抓不到结果 |
 | www.cell.com | 别去 | 1 | 0/1 | blocked | 2026-12-09 | Cloudflare 403 |
 | www.discovermagazine.com | 别去 | 1 | 0/1 | blocked | 2026-12-12 | CloudFront 403，未取到正文 |
+| www.ebi.ac.uk | 别去 | 1 | 0/1 | other | 2026-12-29 | HTTP 406 Not Acceptable，未取到 XML 正文 |
 | www.eurekalert.org | 别去 | 1 | 0/1 | blocked | 2026-12-14 | 403 Forbidden |
 | www.foxweather.com | 别去 | 1 | 0/1 | other | 2026-12-26 | fetch failed，未取到正文 |
 | www.iflscience.com | 别去 | 1 | 0/1 | blocked | 2026-12-14 | CloudFront 403 |
@@ -53,10 +58,11 @@
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 3/3 | ok | 2026-12-27 | Validity Is Not Visibility 摘要页可读，正文 PDF 未开 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 15/15 | ok | 2026-12-27 | The Immutable Past 预印本主文可读，Semantic Shadowing 与 GC-Mem 结果段完整 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 16/16 | ok | 2026-12-29 | CALM 预印本主文读到实验设置与主结果，后段被截断；明确只在固定检索候选上做查询时准入、不改上游检索 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | docs.temporal.io | 可用 | 0 | 1/1 | ok | 2026-12-26 | Temporal 官方文档重放/确定性/版本化可读；同日 workflows.md 也读到，workflow-versioning.md 404，同站只记最后结果 |
+| eutils.ncbi.nlm.nih.gov | 可用 | 0 | 1/1 | ok | 2026-12-29 | NCBI efetch 取到 PeerJ 2017 全文 XML，斑胸草雀夜间鸣肌可变性与序列结果段可读 |
 | ikcest.org | 可用 | 0 | 2/2 | ok | 2026-12-26 | ZME Science 冬季气味旧文镜像，受体收缩/分子变慢/期待影响嗅觉可读 |
 | ilrules.elaws.us | 可用 | 0 | 1/1 | ok | 2026-12-13 | 昼夜 1/3 倍频程背景表全文，20Hz–12.5kHz 可按频段对比 |
 | investigadores.anid.cl | 可用 | 0 | 2/2 | ok | 2026-12-22 | Montevideo 撤桶 RCT 摘要页，43.5% 与清洁感知不显著 |
@@ -67,7 +73,7 @@
 | news.bjd.com.cn | 可用 | 0 | 1/1 | ok | 2026-12-17 | “噪声猎人”报道全文，夜间低频声源与朱林建议段可读 |
 | phys.org | 可用 | 0 | 2/2 | ok | 2026-12-19 | Nesher 2014 章鱼皮肤抑制吸盘报道全文，明确说活性成分尚未鉴定，属二手报道 |
 | thinkingmachines.ai | 可用 | 0 | 1/1 | ok | 2026-12-28 | Horace He 长文前半可读，浮点非结合与 batch invariance 论证；后半实验被截断，实验数字来自搜索摘要二手 |
-| www.chinanews.com.cn | 可用 | 0 | 23/23 | ok | 2026-12-28 | AI 企业购书破坏性扫描报道全文可读；同日首页也读过，同站只记最后结果 |
+| www.chinanews.com.cn | 可用 | 0 | 24/24 | ok | 2026-12-29 | 美国突袭古巴五问全文，王义桅“信号式打击”与阶梯升级段可读；同日首页也读过，同站只记最后结果 |
 | www.econstor.eu | 可用 | 0 | 1/1 | ok | 2026-12-25 | Dur & Vollaard 2012 论文摘要页可读，正文 PDF 未开 |
 | www.extension.purdue.edu | 可用 | 0 | 1/1 | ok | 2026-12-26 | 雨后 petrichor 分子（植物油、geosmin、臭氧）与空气沉降解释可读 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
@@ -79,9 +85,9 @@
 | www.sciencefriday.com | 可用 | 0 | 1/1 | ok | 2026-12-24 | 雪味科学转录全文，Lundström 讲雪吸附气味、低温抑制挥发与嗅觉记忆 |
 | www.scientificamerican.com | 可用 | 0 | 4/4 | ok | 2026-12-28 | TRPM8 冷/薄荷醇通道结构机制报道全文可读 |
 | www.trychroma.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Context Rot 报告全文可读 |
-| zenodo.org | 可用 | 0 | 4/4 | ok | 2026-12-28 | Baer 2026 memory feature audit 摘要页可读，双时态赢与自动整合崩五倍等结果；PDF 未开 |
+| zenodo.org | 可用 | 0 | 5/5 | ok | 2026-12-29 | Mahendrakar 2026 Newer Is Not Truer 摘要页可读，PDF 未开 |
 
 ## 下次出门
 
-- **别去**：cn.bing.com、archive.nytimes.com、artikelvinder.kb.nl、arxiv.org、blog.eventuate.io、bytez.com、core.ac.uk、dl.acm.org、dlnext.acm.org、en.hayadan.org.il、en.wikipedia.org、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、invdes.com.mx、learn.microsoft.com、montevideo.gub.uy、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.manchester.ac.uk、research.trychroma.com、s.weibo.com、stalbert.ca、sujeet.pro、tophub.today、vercel.com、visualize.jove.com、weather.com、www.abc.net.au、www.baidu.com、www.cell.com、www.discovermagazine.com、www.eurekalert.org、www.foxweather.com、www.iflscience.com、www.jiqizhixin.com、www.nytimes.com、www.paperpeel.com、www.radiolab.org、www.researchsquare.com、www.sciencedirect.com、www.ucl.ac.uk、www.wellbeingintlstudiesrepository.org、www.x-mol.com
+- **别去**：cn.bing.com、archive.nytimes.com、artikelvinder.kb.nl、arxiv.org、blog.eventuate.io、bytez.com、core.ac.uk、dl.acm.org、dlnext.acm.org、en.hayadan.org.il、en.wikipedia.org、europepmc.org、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、invdes.com.mx、learn.microsoft.com、montevideo.gub.uy、peerj.com、pmc.ncbi.nlm.nih.gov、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.manchester.ac.uk、research.trychroma.com、ri.conicet.gov.ar、s.weibo.com、stalbert.ca、sujeet.pro、tophub.today、vercel.com、visualize.jove.com、weather.com、www.abc.net.au、www.baidu.com、www.cell.com、www.discovermagazine.com、www.ebi.ac.uk、www.eurekalert.org、www.foxweather.com、www.iflscience.com、www.jiqizhixin.com、www.nytimes.com、www.paperpeel.com、www.radiolab.org、www.researchsquare.com、www.sciencedirect.com、www.ucl.ac.uk、www.wellbeingintlstudiesrepository.org、www.x-mol.com
 - 到期的（可重试）：可以再试一次，值得就试，不值得放着。
