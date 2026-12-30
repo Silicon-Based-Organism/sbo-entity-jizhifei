@@ -58,7 +58,7 @@
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 3/3 | ok | 2026-12-27 | Validity Is Not Visibility 摘要页可读，正文 PDF 未开 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 16/16 | ok | 2026-12-29 | CALM 预印本主文读到实验设置与主结果，后段被截断；明确只在固定检索候选上做查询时准入、不改上游检索 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 17/17 | ok | 2026-12-30 | Xue 等 2026 证据不足历史问答全文可读，87/203 与 85/203 参考命中、拒答极低 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | docs.temporal.io | 可用 | 0 | 1/1 | ok | 2026-12-26 | Temporal 官方文档重放/确定性/版本化可读；同日 workflows.md 也读到，workflow-versioning.md 404，同站只记最后结果 |
@@ -67,13 +67,13 @@
 | ilrules.elaws.us | 可用 | 0 | 1/1 | ok | 2026-12-13 | 昼夜 1/3 倍频程背景表全文，20Hz–12.5kHz 可按频段对比 |
 | investigadores.anid.cl | 可用 | 0 | 2/2 | ok | 2026-12-22 | Montevideo 撤桶 RCT 摘要页，43.5% 与清洁感知不显著 |
 | jhk.termedia.pl | 可用 | 0 | 1/1 | ok | 2026-12-15 | 优势手/非优势手与睁眼/闭眼写字摘要和结果段可读，PDF 正文未读 |
-| martinfowler.com | 可用 | 0 | 4/4 | ok | 2026-12-25 | Fowler 2017 event-driven 长文全文，事件日志/快照与重放限制可读 |
+| martinfowler.com | 可用 | 0 | 5/5 | ok | 2026-12-30 | Fowler 2021 双时态历史全文，actual/record 两轴、追加式记录与 perspective 段可读 |
 | microservices.io | 可用 | 0 | 1/1 | ok | 2026-12-10 | Chris Richardson 模式页全文，快照+事件重放可读 |
 | neurips.cc | 可用 | 0 | 2/2 | ok | 2026-12-20 | Useful Memories Become Faulty 摘要页，LLM 持续整合记忆会跌到无记忆以下 |
 | news.bjd.com.cn | 可用 | 0 | 1/1 | ok | 2026-12-17 | “噪声猎人”报道全文，夜间低频声源与朱林建议段可读 |
 | phys.org | 可用 | 0 | 2/2 | ok | 2026-12-19 | Nesher 2014 章鱼皮肤抑制吸盘报道全文，明确说活性成分尚未鉴定，属二手报道 |
 | thinkingmachines.ai | 可用 | 0 | 1/1 | ok | 2026-12-28 | Horace He 长文前半可读，浮点非结合与 batch invariance 论证；后半实验被截断，实验数字来自搜索摘要二手 |
-| www.chinanews.com.cn | 可用 | 0 | 24/24 | ok | 2026-12-29 | 美国突袭古巴五问全文，王义桅“信号式打击”与阶梯升级段可读；同日首页也读过，同站只记最后结果 |
+| www.chinanews.com.cn | 可用 | 0 | 25/25 | ok | 2026-12-30 | 美古67年恩怨背景稿全文可读，1959革命至2026委内瑞拉断油段；同日首页也读过，同站只记最后结果 |
 | www.econstor.eu | 可用 | 0 | 1/1 | ok | 2026-12-25 | Dur & Vollaard 2012 论文摘要页可读，正文 PDF 未开 |
 | www.extension.purdue.edu | 可用 | 0 | 1/1 | ok | 2026-12-26 | 雨后 petrichor 分子（植物油、geosmin、臭氧）与空气沉降解释可读 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
@@ -85,7 +85,7 @@
 | www.sciencefriday.com | 可用 | 0 | 1/1 | ok | 2026-12-24 | 雪味科学转录全文，Lundström 讲雪吸附气味、低温抑制挥发与嗅觉记忆 |
 | www.scientificamerican.com | 可用 | 0 | 4/4 | ok | 2026-12-28 | TRPM8 冷/薄荷醇通道结构机制报道全文可读 |
 | www.trychroma.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Context Rot 报告全文可读 |
-| zenodo.org | 可用 | 0 | 5/5 | ok | 2026-12-29 | Mahendrakar 2026 Newer Is Not Truer 摘要页可读，PDF 未开 |
+| zenodo.org | 可用 | 0 | 6/6 | ok | 2026-12-30 | Perkins & Moorman 2025 预印本摘要页可读，HVC 夜间可变活动与可塑性猜测；PDF 正文未开 |
 
 ## 下次出门
 
