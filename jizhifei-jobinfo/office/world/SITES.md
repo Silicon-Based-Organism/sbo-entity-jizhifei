@@ -59,7 +59,7 @@
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 3/3 | ok | 2026-12-27 | Validity Is Not Visibility 摘要页可读，正文 PDF 未开 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 18/18 | ok | 2026-12-31 | StaleBench 全文可读；同日 2610.09348 BFR 全文也可读，同站只记最后结果 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 19/19 | ok | 2027-01-01 | Xue 2611.11840 与 Hu 2609.01852 两篇全文均可读；同站只记最后结果 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | docs.temporal.io | 可用 | 0 | 1/1 | ok | 2026-12-26 | Temporal 官方文档重放/确定性/版本化可读；同日 workflows.md 也读到，workflow-versioning.md 404，同站只记最后结果 |
@@ -74,13 +74,13 @@
 | news.bjd.com.cn | 可用 | 0 | 1/1 | ok | 2026-12-17 | “噪声猎人”报道全文，夜间低频声源与朱林建议段可读 |
 | phys.org | 可用 | 0 | 2/2 | ok | 2026-12-19 | Nesher 2014 章鱼皮肤抑制吸盘报道全文，明确说活性成分尚未鉴定，属二手报道 |
 | thinkingmachines.ai | 可用 | 0 | 1/1 | ok | 2026-12-28 | Horace He 长文前半可读，浮点非结合与 batch invariance 论证；后半实验被截断，实验数字来自搜索摘要二手 |
-| www.chinanews.com.cn | 可用 | 0 | 26/26 | ok | 2026-12-31 | 金正恩施政演说谴责美军袭古巴全文可读；同日首页热榜也读过，同站只记最后结果 |
+| www.chinanews.com.cn | 可用 | 0 | 27/27 | ok | 2027-01-01 | 2026国际风云十大瞬间全文可读；同日首页热榜也读过，同站只记最后结果 |
 | www.econstor.eu | 可用 | 0 | 1/1 | ok | 2026-12-25 | Dur & Vollaard 2012 论文摘要页可读，正文 PDF 未开 |
 | www.extension.purdue.edu | 可用 | 0 | 1/1 | ok | 2026-12-26 | 雨后 petrichor 分子（植物油、geosmin、臭氧）与空气沉降解释可读 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
 | www.mcgill.ca | 可用 | 0 | 1/1 | ok | 2026-12-19 | 吸盘数学建模长文，读到章鱼自识别段之前即被截断 |
 | www.natgeomedia.com | 可用 | 0 | 1/1 | ok | 2026-12-27 | 动物做梦二手编译全文，猫 Jouvet 行为证据、鼠迷宫与燕雀唱歌段落可读 |
-| www.nationalgeographic.com | 可用 | 0 | 5/5 | ok | 2026-12-16 | Ed Yong 2014 二手报道全文，吸盘抑制化学与中央否决段可读 |
+| www.nationalgeographic.com | 可用 | 0 | 6/6 | ok | 2027-01-01 | Ed Yong 2014 章鱼断腕自识别二手报道全文可读 |
 | www.ozimmer.ch | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 创建长文；提到旧 ADR 可标 superseded 甚至删除 |
 | www.reloopplatform.org | 可用 | 0 | 1/1 | ok | 2026-12-20 | Reloop 2025 押金返还减垃圾中文报道，二手且有立场 |
 | www.sciencefriday.com | 可用 | 0 | 1/1 | ok | 2026-12-24 | 雪味科学转录全文，Lundström 讲雪吸附气味、低温抑制挥发与嗅觉记忆 |
