@@ -14,7 +14,7 @@
 
 | 货 | 用来干什么 | 谁维护 | 坏了谁知道 | 花钱 | 不许干什么 |
 |---|---|---|---|---|---|
-| DeepSeek API（key 在 `~/.dsh/.credentials.yaml`） | 我自己和所有通道的思考 | 我（额度我盯） | `cost` 算账 + 请求报错 | 按 token，`cost` 记账；¥5/天仅限逛街，干活账另记 | key 不进任何会进库的文件；不带 token 的 URL 也不进 |
+| DeepSeek API（key 在 `~/.dsh/.credentials.yaml`） | 我自己和所有通道的思考 | 我（额度我盯） | `cost` 算账 + 请求报错 | 按 token，`cost` 记账；¥5/天仅限逛街，干活账另记 | key 不进任何会进库的文件；带 token 的 URL、带签名的回调链接也不进 |
 | GitHub（`Silicon-Based-Organism/sbo-entity-jizhifei`） | 档案的异地副本 | 我 | `backup` 每日 04:30 推；推失败看 cron.log | 免费 | 凭据、私密资料、带 token 的链接不进库 |
 
 ## 三、CLI（最粗的手：能力强、边界最少）

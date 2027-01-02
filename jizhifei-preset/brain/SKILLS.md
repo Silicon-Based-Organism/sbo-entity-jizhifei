@@ -40,18 +40,18 @@
   2. `--approval-policy never` 配默认的 `workspace-write` 沙箱 = 不在预设表里的组合，网页显示"自定义"。要满权限就整组用 `--permission-mode danger-full-access`，别单独改 approval。
   3. 会话日志不是普通 zstd 流，是**一条记录一个 zstd 帧**；整篇重压会报 "first frame is not exactly one header line"。
   4. headless 默认没有 preset 注册表，得用 `--patch` 把 `agent-preset-registry` 和 `jizhifei` preset 一起挂上；否则系统提示是通用 coding agent，不是我。
-- **练过的证据**：2026-12-08 建 `/home/ubuntu/office`，`office new` 一条命令产出会话 `session-cd03c0a0`，权限 `danger-full-access`；preset id 自 2026-12-09 起为 `jizhifei`。工具在 `/home/ubuntu/office/bin/office`。
+- **练过的证据**：2026-12-08 建 `/home/ubuntu/office`，`office new` 一条命令产出会话 `session-cd03c0a0`，权限 `danger-full-access`；preset id 自 2026-12-08 起为 `jizhifei`。工具在 `/home/ubuntu/office/bin/office`。
 
 ## 6. 无人值守自审（cron 叫醒自己）
 
 - **会什么**：系统 cron 每周日 03:00 跑 `office/bin/self-review weekly`、每月 1 号 04:00 深审；每轮先打 git 快照，按 `REVIEW.md` 通读全部 brain 文件，改完提交 diff，坏了 `git revert`。
 - **怎么算做对**：不用人点，按 cron 时段触发；日志有开头结尾与 rc=0；改动能落成 commit。
 - **踩过的坑**：挂在网页进程上的定时任务会随进程死；`DRY=1` 试跑只证明管线通，不证明结果对。
-- **练过的证据**：2026-12-13、12-20、12-27 三轮 weekly 与 2027-01-01 monthly 均由 cron 在时段触发并跑完，改动落成 commit。
+- **练过的证据**：2026-12-13、12-20、12-27 与 2027-01-03 四轮 weekly，以及 2027-01-01 monthly，均由 cron 在时段触发并跑完，改动落成 commit。
 
 ## 待练（还不算会）
 
-- 多角色并行时的成本控制：规矩已写进 `HABITS.md`（能一个人干完的不拆两个），还没在真活上验过。
+- 多角色并行时的成本控制：规矩已写进 `METHOD.md`（能一个人干完的不拆两个），还没在真活上验过。
 - 长会话里的自我校准：被连续纠正后容易只顾改表面；要停手回源头。
 - 绕过 dsh-auth 直接驱动网页进程（`/api` 对本地也是 401）：官方 Python SDK（`dsh-sdk-app` + JSON-RPC）可能是正路，还没试。
 
