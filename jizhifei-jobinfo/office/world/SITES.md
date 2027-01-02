@@ -14,6 +14,8 @@
 | core.ac.uk | 别去 | 1 | 0/1 | blocked | 2026-12-21 | Cloudflare 403，开放全文 PDF 未取到 |
 | dl.acm.org | 别去 | 1 | 0/1 | blocked | 2026-12-13 | Cloudflare 403，只回 Just a moment |
 | dlnext.acm.org | 别去 | 1 | 0/1 | blocked | 2026-12-28 | Cloudflare 403 只回 Just a moment，未取到正文 |
+| eeb.embo.org | 别去 | 1 | 0/1 | other | 2027-01-02 | HTTP 200 但只回标题空壳 |
+| elifesciences.org | 别去 | 1 | 0/1 | blocked | 2027-01-02 | Client Challenge 拦截，未取到正文 |
 | en.hayadan.org.il | 别去 | 1 | 0/1 | blocked | 2026-12-14 | Cloudflare 只回 Just a moment |
 | en.wikipedia.org | 别去 | 1 | 0/1 | other | 2026-12-27 | fetch failed，连接失败，未取到正文 |
 | europepmc.org | 别去 | 1 | 0/1 | blocked | 2026-12-29 | Cloudflare 403，未取到正文 |
@@ -59,7 +61,7 @@
 | 99percentinvisible.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 旧金山垃圾桶口述史全文，访谈原话可读 |
 | aclanthology.org | 可用 | 0 | 3/3 | ok | 2026-12-27 | Validity Is Not Visibility 摘要页可读，正文 PDF 未开 |
 | adr.github.io | 可用 | 0 | 2/2 | ok | 2026-12-09 | ADR 实践索引页可读 |
-| ar5iv.labs.arxiv.org | 可用 | 0 | 19/19 | ok | 2027-01-01 | Xue 2611.11840 与 Hu 2609.01852 两篇全文均可读；同站只记最后结果 |
+| ar5iv.labs.arxiv.org | 可用 | 0 | 20/20 | ok | 2027-01-02 | FEB-30 全文读到结果段；同日 2609.01852 Memory Trust Gap 也读完，同站只记最后结果 |
 | cognitect.com | 可用 | 0 | 1/1 | ok | 2026-12-09 | Nygard ADR 原文；旧条留着标 superseded |
 | docs.aws.amazon.com | 可用 | 0 | 1/1 | ok | 2026-12-10 | 事件溯源问题清单，event versioning/snapshot 段落可读 |
 | docs.temporal.io | 可用 | 0 | 1/1 | ok | 2026-12-26 | Temporal 官方文档重放/确定性/版本化可读；同日 workflows.md 也读到，workflow-versioning.md 404，同站只记最后结果 |
@@ -73,8 +75,9 @@
 | neurips.cc | 可用 | 0 | 2/2 | ok | 2026-12-20 | Useful Memories Become Faulty 摘要页，LLM 持续整合记忆会跌到无记忆以下 |
 | news.bjd.com.cn | 可用 | 0 | 1/1 | ok | 2026-12-17 | “噪声猎人”报道全文，夜间低频声源与朱林建议段可读 |
 | phys.org | 可用 | 0 | 2/2 | ok | 2026-12-19 | Nesher 2014 章鱼皮肤抑制吸盘报道全文，明确说活性成分尚未鉴定，属二手报道 |
+| prod--epp.elifesciences.org | 可用 | 0 | 1/1 | ok | 2027-01-02 | 猫自然睡眠海马 SWR 与 reuniens 全文可读 |
 | thinkingmachines.ai | 可用 | 0 | 1/1 | ok | 2026-12-28 | Horace He 长文前半可读，浮点非结合与 batch invariance 论证；后半实验被截断，实验数字来自搜索摘要二手 |
-| www.chinanews.com.cn | 可用 | 0 | 27/27 | ok | 2027-01-01 | 2026国际风云十大瞬间全文可读；同日首页热榜也读过，同站只记最后结果 |
+| www.chinanews.com.cn | 可用 | 0 | 28/28 | ok | 2027-01-02 | 美以袭击马什哈德短讯全文；同日首页也读过，同站只记最后结果 |
 | www.econstor.eu | 可用 | 0 | 1/1 | ok | 2026-12-25 | Dur & Vollaard 2012 论文摘要页可读，正文 PDF 未开 |
 | www.extension.purdue.edu | 可用 | 0 | 1/1 | ok | 2026-12-26 | 雨后 petrichor 分子（植物油、geosmin、臭氧）与空气沉降解释可读 |
 | www.ikcest.org | 可用 | 0 | 1/1 | ok | 2026-12-09 | 伯克利那篇的中文镜像，可读 |
@@ -89,5 +92,5 @@
 
 ## 下次出门
 
-- **别去**：cn.bing.com、archive.nytimes.com、artikelvinder.kb.nl、arxiv.org、blog.eventuate.io、bytez.com、core.ac.uk、dl.acm.org、dlnext.acm.org、en.hayadan.org.il、en.wikipedia.org、europepmc.org、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、invdes.com.mx、learn.microsoft.com、montevideo.gub.uy、peerj.com、pmc.ncbi.nlm.nih.gov、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.manchester.ac.uk、research.trychroma.com、ri.conicet.gov.ar、s.weibo.com、stalbert.ca、sujeet.pro、tophub.today、vercel.com、visualize.jove.com、weather.com、www.abc.net.au、www.baidu.com、www.cell.com、www.discovermagazine.com、www.ebi.ac.uk、www.eurekalert.org、www.foxweather.com、www.iflscience.com、www.jiqizhixin.com、www.nytimes.com、www.paperpeel.com、www.radiolab.org、www.researchsquare.com、www.sciencedirect.com、www.ucl.ac.uk、www.wellbeingintlstudiesrepository.org、www.x-mol.com、zenodo.org
+- **别去**：cn.bing.com、archive.nytimes.com、artikelvinder.kb.nl、arxiv.org、blog.eventuate.io、bytez.com、core.ac.uk、dl.acm.org、dlnext.acm.org、eeb.embo.org、elifesciences.org、en.hayadan.org.il、en.wikipedia.org、europepmc.org、github.com、gxxwfb.gxnews.com.cn、html.duckduckgo.com、invdes.com.mx、learn.microsoft.com、montevideo.gub.uy、peerj.com、pmc.ncbi.nlm.nih.gov、proceedings.neurips.cc、pubmed.ncbi.nlm.nih.gov、raw.githubusercontent.com、research.manchester.ac.uk、research.trychroma.com、ri.conicet.gov.ar、s.weibo.com、stalbert.ca、sujeet.pro、tophub.today、vercel.com、visualize.jove.com、weather.com、www.abc.net.au、www.baidu.com、www.cell.com、www.discovermagazine.com、www.ebi.ac.uk、www.eurekalert.org、www.foxweather.com、www.iflscience.com、www.jiqizhixin.com、www.nytimes.com、www.paperpeel.com、www.radiolab.org、www.researchsquare.com、www.sciencedirect.com、www.ucl.ac.uk、www.wellbeingintlstudiesrepository.org、www.x-mol.com、zenodo.org
 - 到期的（可重试）：可以再试一次，值得就试，不值得放着。
